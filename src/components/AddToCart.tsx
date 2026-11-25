@@ -43,7 +43,7 @@ export function AddToCart({ productName, variants, orderable }: Props) {
               href={chatUrl(site.whatsappNumber)}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline hover:text-pandan"
+              className="tap -ml-2 justify-start px-2 underline hover:text-pandan"
             >
               Tanya kapan tersedia lagi
             </a>
@@ -77,7 +77,7 @@ export function AddToCart({ productName, variants, orderable }: Props) {
                 }}
                 className="peer sr-only"
               />
-              <span className="block rounded-lg border border-garis bg-kertas px-3 py-2.5 transition-colors peer-checked:border-pandan peer-checked:bg-pandan/10 peer-checked:ring-2 peer-checked:ring-pandan peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-pandan">
+              <span className="block rounded-lg border border-garis-kuat bg-kertas px-3 py-2.5 transition-colors hover:border-pandan peer-checked:border-pandan peer-checked:bg-pandan/10 peer-checked:ring-2 peer-checked:ring-pandan peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-pandan">
                 <span className="block font-semibold">{v.label}</span>
                 <span className="block text-sm text-ink-soft">
                   {v.available ? rupiah(v.price) : "Habis"}
@@ -121,11 +121,12 @@ export function AddToCart({ productName, variants, orderable }: Props) {
         </button>
       </div>
 
-      <p role="status" className="min-h-6 text-sm">
+      {/* Tinggi tetap 44 px supaya pesan ini muncul tanpa menggeser isi di bawahnya. */}
+      <p role="status" className="flex min-h-11 flex-wrap items-center gap-x-2 text-sm">
         {added && (
           <>
-            Ditambahkan ke keranjang.{" "}
-            <Link href="/keranjang" className="font-semibold underline">
+            Ditambahkan ke keranjang.
+            <Link href="/keranjang" className="tap font-semibold underline">
               Lihat keranjang
             </Link>
           </>

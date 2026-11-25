@@ -12,9 +12,7 @@ export default function CartPage() {
 
   return (
     <div className="wrap py-8 sm:py-12">
-      <h1 className="font-display text-4xl font-bold tracking-tight">
-        Keranjang
-      </h1>
+      <h1 className="page-title">Keranjang</h1>
       <div className="mt-8">
         <CartView variantIndex={variantIndex} />
       </div>

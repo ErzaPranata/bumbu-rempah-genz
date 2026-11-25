@@ -11,9 +11,7 @@ export const metadata: Metadata = {
 export default function ProductsPage() {
   return (
     <div className="wrap py-8 sm:py-12">
-      <h1 className="font-display text-4xl font-bold tracking-tight">
-        Semua produk
-      </h1>
+      <h1 className="page-title">Semua produk</h1>
       <p className="mt-2 max-w-prose text-ink-soft">
         Cari berdasarkan nama atau pilih kategori.
       </p>

@@ -26,13 +26,6 @@ export function CatalogBrowser({ products, categories }: Props) {
     });
   }, [products, query, category]);
 
-  const chip = (active: boolean) =>
-    `rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
-      active
-        ? "border-pandan bg-pandan text-white"
-        : "border-garis bg-kertas hover:border-pandan"
-    }`;
-
   return (
     <div>
       <div className="space-y-4">
@@ -57,7 +50,7 @@ export function CatalogBrowser({ products, categories }: Props) {
           <button
             type="button"
             aria-pressed={category === null}
-            className={chip(category === null)}
+            className="chip"
             onClick={() => setCategory(null)}
           >
             Semua
@@ -67,7 +60,7 @@ export function CatalogBrowser({ products, categories }: Props) {
               key={c.slug}
               type="button"
               aria-pressed={category === c.slug}
-              className={chip(category === c.slug)}
+              className="chip"
               onClick={() => setCategory(c.slug)}
             >
               {c.name}
@@ -82,7 +75,10 @@ export function CatalogBrowser({ products, categories }: Props) {
 
       <div className="mt-4">
         {filtered.length > 0 ? (
-          <ProductGrid products={filtered} />
+          <>
+            <h2 className="sr-only">Daftar produk</h2>
+            <ProductGrid products={filtered} />
+          </>
         ) : (
           <div className="rounded-lg border border-garis bg-kertas p-6">
             <p className="font-semibold">Tidak ada produk yang cocok.</p>

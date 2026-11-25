@@ -77,13 +77,14 @@ export default async function ProductPage({ params }: Props) {
         }}
       />
 
-      <p className="text-sm">
-        <Link href="/produk" className="underline hover:text-pandan">
-          Semua produk
-        </Link>
-      </p>
+      <Link
+        href="/produk"
+        className="tap -ml-2 px-2 text-sm underline hover:text-pandan"
+      >
+        Semua produk
+      </Link>
 
-      <div className="mt-6 grid gap-8 md:grid-cols-2 md:gap-12">
+      <div className="mt-2 grid gap-8 md:grid-cols-2 md:gap-12">
         <div className="space-y-3">
           <ProductVisual
             name={product.name}
@@ -91,13 +92,14 @@ export default async function ProductPage({ params }: Props) {
             pigment={product.pigment}
             sizes="(min-width: 48rem) 30rem, 100vw"
             preload
+            soldOut={!isOrderable(product)}
           />
           {product.images.length > 1 && (
             <ul className="grid grid-cols-3 gap-3">
-              {product.images.slice(1).map((src) => (
+              {product.images.slice(1).map((src, i) => (
                 <li key={src}>
                   <ProductVisual
-                    name={product.name}
+                    name={`${product.name}, foto ${i + 2}`}
                     image={src}
                     pigment={product.pigment}
                     sizes="10rem"
@@ -109,16 +111,11 @@ export default async function ProductPage({ params }: Props) {
         </div>
 
         <div>
-          <h1 className="font-display text-4xl font-bold tracking-tight">
-            {product.name}
-          </h1>
-          <ul className="mt-3 flex flex-wrap gap-2">
+          <h1 className="page-title">{product.name}</h1>
+          <ul className="mt-4 flex flex-wrap gap-2">
             {categories.map((c) => (
               <li key={c.slug}>
-                <Link
-                  href={`/kategori/${c.slug}`}
-                  className="inline-block rounded-full border border-garis px-3 py-1 text-sm hover:border-pandan"
-                >
+                <Link href={`/kategori/${c.slug}`} className="chip">
                   {c.name}
                 </Link>
               </li>

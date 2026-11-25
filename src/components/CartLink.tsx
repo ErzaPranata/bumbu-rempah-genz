@@ -11,7 +11,7 @@ export function CartLink() {
   return (
     <Link
       href="/keranjang"
-      className="inline-flex items-center gap-2 hover:text-pandan"
+      className="tap gap-2 px-2 hover:text-pandan"
       aria-label={count > 0 ? `Keranjang, ${count} item` : "Keranjang"}
     >
       Keranjang

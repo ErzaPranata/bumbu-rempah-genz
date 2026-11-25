@@ -50,7 +50,23 @@ export function CartView({ variantIndex }: Props) {
   );
 
   if (!hydrated) {
-    return <p className="text-ink-soft">Memuat keranjang</p>;
+    // Kerangka statis (tanpa animasi) setinggi satu baris item, supaya halaman tidak melompat.
+    return (
+      <div role="status" className="min-h-48">
+        <span className="sr-only">Memuat keranjang</span>
+        <div
+          aria-hidden="true"
+          className="flex gap-4 border-y border-garis py-4"
+        >
+          <div className="size-20 shrink-0 rounded-lg bg-garis/60" />
+          <div className="flex-1 space-y-3 pt-1">
+            <div className="h-5 w-2/3 rounded bg-garis/60" />
+            <div className="h-4 w-1/3 rounded bg-garis/60" />
+            <div className="h-11 w-32 rounded-lg bg-garis/60" />
+          </div>
+        </div>
+      </div>
+    );
   }
 
   if (items.length === 0) {
@@ -89,7 +105,7 @@ export function CartView({ variantIndex }: Props) {
                 <div className="min-w-0 flex-1">
                   <Link
                     href={`/produk/${ref.productSlug}`}
-                    className="font-display text-lg font-semibold leading-tight hover:text-pandan"
+                    className="-my-3 block py-3 font-display text-lg font-semibold leading-tight hover:text-pandan"
                   >
                     {ref.productName}
                   </Link>
@@ -105,7 +121,7 @@ export function CartView({ variantIndex }: Props) {
                     />
                     <button
                       type="button"
-                      className="text-sm underline hover:text-cabai"
+                      className="tap text-sm underline hover:text-cabai"
                       aria-label={`Hapus ${ref.productName} ${ref.variantLabel}`}
                       onClick={() => remove(item.variantId)}
                     >
@@ -143,7 +159,7 @@ export function CartView({ variantIndex }: Props) {
                     <span>{label}</span>
                     <button
                       type="button"
-                      className="text-sm underline hover:text-cabai"
+                      className="tap text-sm underline hover:text-cabai"
                       aria-label={`Hapus ${label}`}
                       onClick={() => remove(item.variantId)}
                     >
@@ -158,7 +174,7 @@ export function CartView({ variantIndex }: Props) {
 
         <button
           type="button"
-          className="mt-6 text-sm underline hover:text-cabai"
+          className="tap mt-4 -ml-2 px-2 text-sm underline hover:text-cabai"
           onClick={clear}
         >
           Kosongkan keranjang
@@ -166,7 +182,7 @@ export function CartView({ variantIndex }: Props) {
       </section>
 
       <section aria-labelledby="judul-pesan" className="md:sticky md:top-6 md:self-start">
-        <h2 id="judul-pesan" className="font-display text-2xl font-bold">
+        <h2 id="judul-pesan" className="section-title">
           Kirim pesanan
         </h2>
         {orderLines.length > 0 ? (

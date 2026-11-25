@@ -54,11 +54,12 @@ export default function HomePage() {
       </section>
 
       <section className="wrap py-12">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">
-            Produk pilihan
-          </h2>
-          <Link href="/produk" className="font-medium underline hover:text-pandan">
+        <div className="flex items-center justify-between gap-x-4">
+          <h2 className="section-title">Produk pilihan</h2>
+          <Link
+            href="/produk"
+            className="tap -mr-2 px-2 font-medium underline hover:text-pandan"
+          >
             Lihat semua produk
           </Link>
         </div>
@@ -68,9 +69,7 @@ export default function HomePage() {
       </section>
 
       <section className="wrap py-12">
-        <h2 className="font-display text-2xl font-bold sm:text-3xl">
-          Cara memesan
-        </h2>
+        <h2 className="section-title">Cara memesan</h2>
         <ol className="mt-6 grid gap-8 sm:grid-cols-3">
           {steps.map((step, i) => (
             <li key={step.title}>

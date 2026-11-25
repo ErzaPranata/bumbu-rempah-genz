@@ -25,7 +25,7 @@ export function QtyStepper({
     <div
       role="group"
       aria-label={label}
-      className="inline-flex items-center rounded-lg border border-garis bg-kertas"
+      className="inline-flex items-center rounded-lg border border-garis-kuat bg-kertas"
     >
       <button
         type="button"

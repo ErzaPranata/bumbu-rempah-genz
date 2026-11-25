@@ -6,6 +6,7 @@ import { ProductVisual } from "./ProductVisual";
 
 export function ProductCard({ product }: { product: CatalogProduct }) {
   const price = startingPrice(product);
+  const soldOut = price === null;
 
   return (
     <Link href={`/produk/${product.slug}`} className="group block">
@@ -14,22 +15,24 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
         image={primaryImage(product)}
         pigment={product.pigment}
         sizes="(min-width: 64rem) 15rem, (min-width: 40rem) 30vw, 46vw"
+        soldOut={soldOut}
       />
       <h3 className="mt-3 font-display text-lg font-semibold leading-snug group-hover:text-pandan">
         {product.name}
       </h3>
-      <p className={price === null ? "text-cabai" : "text-ink-soft"}>
-        {price === null ? "Stok habis" : `Mulai ${rupiah(price)}`}
+      <p className={soldOut ? "font-medium text-cabai" : "text-ink-soft"}>
+        {soldOut ? "Stok habis" : `Mulai ${rupiah(price)}`}
       </p>
       <ul className="mt-2 flex flex-wrap gap-1.5">
         {product.variants.map((v) => (
           <li
             key={v.id}
-            className={`rounded-full border border-garis px-2 py-0.5 text-xs ${
+            className={`rounded-full border border-garis-kuat px-2 py-0.5 text-xs ${
               v.available ? "" : "text-ink-soft line-through"
             }`}
           >
             {v.label}
+            {!v.available && <span className="sr-only"> (habis)</span>}
           </li>
         ))}
       </ul>

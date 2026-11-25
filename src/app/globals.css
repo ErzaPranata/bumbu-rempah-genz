@@ -14,7 +14,10 @@
   --color-pandan-dark: #164430;
   --color-kunyit: #e6a100;
   --color-cabai: #b93a24;
+  /* Pemisah dekoratif. */
   --color-garis: #d5dacd;
+  /* Batas kolom isian, tombol, dan stepper: kontras 3,6:1 di atas kertas (WCAG 1.4.11 minta 3:1). */
+  --color-garis-kuat: #7c877a;
 }
 
 /* Font diisi lewat next/font di layout.tsx (variabel --font-bricolage dan --font-figtree). */
@@ -83,8 +86,18 @@
     background-color: var(--color-pandan-dark);
   }
 
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  .btn-primary:disabled:hover {
+    background-color: var(--color-pandan);
+  }
+
   .btn-quiet {
-    border: 1px solid var(--color-garis);
+    border: 1px solid var(--color-garis-kuat);
     background-color: var(--color-kertas);
   }
 
@@ -96,13 +109,100 @@
     min-height: 2.75rem;
     width: 100%;
     border-radius: 0.5rem;
-    border: 1px solid #aeb7a8;
+    border: 1px solid var(--color-garis-kuat);
     background-color: var(--color-kertas);
     padding: 0.625rem 0.75rem;
   }
 
+  .field::placeholder {
+    /* Kontras 5,4:1 di atas kertas. Warna bawaan browser terlalu pucat. */
+    color: #5d6b61;
+    opacity: 1;
+  }
+
+  .field:hover {
+    border-color: var(--color-pandan);
+  }
+
   .field[aria-invalid="true"] {
     border-color: var(--color-cabai);
+  }
+
+  .field:read-only {
+    background-color: var(--color-kapas);
+  }
+
+  /* Tautan atau tombol teks mandiri: area sentuh minimal 44 px. */
+  .tap {
+    display: inline-flex;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Pil kategori dan filter. Aktif lewat aria-pressed="true". */
+  .chip {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    border-radius: 9999px;
+    border: 1px solid var(--color-garis-kuat);
+    background-color: var(--color-kertas);
+    padding-inline: 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: border-color 150ms, background-color 150ms;
+  }
+
+  .chip:hover {
+    border-color: var(--color-pandan);
+  }
+
+  .chip[aria-pressed="true"] {
+    border-color: var(--color-pandan);
+    background-color: var(--color-pandan);
+    color: #fff;
+  }
+
+  /* Dua tingkat judul, dipakai di semua halaman. */
+  .page-title {
+    @apply font-display;
+    font-size: 2.25rem;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .section-title {
+    @apply font-display;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+
+  @media (min-width: 40rem) {
+    .page-title {
+      font-size: 3rem;
+    }
+
+    .section-title {
+      font-size: 1.875rem;
+    }
+  }
+
+  /* Tanda "Habis" di pojok foto produk. */
+  .badge-habis {
+    position: absolute;
+    left: 0.5rem;
+    top: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--color-ink);
+    padding: 0.25rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #fff;
   }
 
   /* Gundukan rempah dilihat dari atas. Warna dikirim lewat --p. */
@@ -148,5 +248,11 @@
 @media (prefers-reduced-motion: reduce) {
   .tabur {
     animation: none;
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
   }
 }
