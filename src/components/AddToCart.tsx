@@ -99,7 +99,7 @@ export function AddToCart({ productName, variants, orderable }: Props) {
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="space-y-3">
         <QtyStepper
           label={`Jumlah ${productName} ${selected.label}`}
           value={qty}
@@ -109,16 +109,26 @@ export function AddToCart({ productName, variants, orderable }: Props) {
             setAdded(false);
           }}
         />
-        <button
-          type="button"
-          className="btn btn-primary flex-1 sm:flex-none"
-          onClick={() => {
-            add(selected.id, qty);
-            setAdded(true);
-          }}
-        >
-          Tambah ke keranjang
-        </button>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {/* Tautan biasa ke keranjang: item ditambahkan di onClick, lalu Next berpindah halaman. */}
+          <Link
+            href="/keranjang"
+            className="btn btn-primary"
+            onClick={() => add(selected.id, qty)}
+          >
+            Pesan sekarang
+          </Link>
+          <button
+            type="button"
+            className="btn btn-quiet"
+            onClick={() => {
+              add(selected.id, qty);
+              setAdded(true);
+            }}
+          >
+            Tambah ke keranjang
+          </button>
+        </div>
       </div>
 
       {/* Tinggi tetap 44 px supaya pesan ini muncul tanpa menggeser isi di bawahnya. */}
