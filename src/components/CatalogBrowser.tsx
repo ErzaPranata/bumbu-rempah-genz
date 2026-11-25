@@ -1,30 +1,58 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
+import {
+  CATEGORY_PARAM,
+  categorySearch,
+  parseCategoryParam,
+} from "@/lib/catalog-filter";
 import type { CatalogProduct, Category } from "@/lib/types";
 import { ProductGrid } from "./ProductGrid";
 
-type Props = {
+type ViewProps = {
   products: CatalogProduct[];
   categories: Category[];
+  category: string | null;
+  query: string;
+  /** Tidak diisi saat dipakai sebagai fallback Suspense dari server component. */
+  onCategoryChange?: (slug: string | null) => void;
+  onQueryChange?: (query: string) => void;
 };
 
-/** Pencarian dan filter kategori, semuanya di browser. Cukup untuk ratusan produk. */
-export function CatalogBrowser({ products, categories }: Props) {
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<string | null>(null);
+function filterProducts(
+  products: CatalogProduct[],
+  category: string | null,
+  query: string,
+) {
+  const q = query.trim().toLowerCase();
+  return products.filter((p) => {
+    if (category && !p.categories.includes(category)) return false;
+    if (!q) return true;
+    return (
+      p.name.toLowerCase().includes(q) ||
+      p.description.toLowerCase().includes(q)
+    );
+  });
+}
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return products.filter((p) => {
-      if (category && !p.categories.includes(category)) return false;
-      if (!q) return true;
-      return (
-        p.name.toLowerCase().includes(q) ||
-        p.description.toLowerCase().includes(q)
-      );
-    });
-  }, [products, query, category]);
+/**
+ * Tampilan pencarian dan filter. Tidak membaca URL, jadi bisa dirender di server
+ * sebagai fallback <Suspense> (halaman tetap statis, tanpa lompatan tata letak
+ * saat <CatalogBrowser> mengambil alih).
+ */
+export function CatalogView({
+  products,
+  categories,
+  category,
+  query,
+  onCategoryChange = () => undefined,
+  onQueryChange = () => undefined,
+}: ViewProps) {
+  const filtered = useMemo(
+    () => filterProducts(products, category, query),
+    [products, category, query],
+  );
 
   return (
     <div>
@@ -37,7 +65,7 @@ export function CatalogBrowser({ products, categories }: Props) {
             id="cari"
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => onQueryChange(e.target.value)}
             placeholder="Cari rempah, misalnya kunyit"
             className="field sm:max-w-md"
           />
@@ -51,7 +79,7 @@ export function CatalogBrowser({ products, categories }: Props) {
             type="button"
             aria-pressed={category === null}
             className="chip"
-            onClick={() => setCategory(null)}
+            onClick={() => onCategoryChange(null)}
           >
             Semua
           </button>
@@ -61,7 +89,7 @@ export function CatalogBrowser({ products, categories }: Props) {
               type="button"
               aria-pressed={category === c.slug}
               className="chip"
-              onClick={() => setCategory(c.slug)}
+              onClick={() => onCategoryChange(c.slug)}
             >
               {c.name}
             </button>
@@ -89,8 +117,8 @@ export function CatalogBrowser({ products, categories }: Props) {
               type="button"
               className="btn btn-quiet mt-4"
               onClick={() => {
-                setQuery("");
-                setCategory(null);
+                onQueryChange("");
+                onCategoryChange(null);
               }}
             >
               Tampilkan semua produk
@@ -99,5 +127,49 @@ export function CatalogBrowser({ products, categories }: Props) {
         )}
       </div>
     </div>
+  );
+}
+
+/**
+ * Kategori yang dipilih ikut tersimpan di alamat (?kategori=rempah-utuh): bisa
+ * dibagikan, dan tombol Kembali dari halaman produk mengembalikan filter.
+ * Memakai replaceState (bukan push) supaya riwayat browser tidak penuh.
+ * Wajib dibungkus <Suspense> oleh halamannya (useSearchParams).
+ */
+export function CatalogBrowser({
+  products,
+  categories,
+}: Pick<ViewProps, "products" | "categories">) {
+  const searchParams = useSearchParams();
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<string | null>(() =>
+    parseCategoryParam(
+      searchParams.get(CATEGORY_PARAM),
+      categories.map((c) => c.slug),
+    ),
+  );
+
+  function selectCategory(slug: string | null) {
+    setCategory(slug);
+    try {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        `${window.location.pathname}${categorySearch(slug)}`,
+      );
+    } catch {
+      // Browser menolak (mis. terlalu sering): filter tetap jalan, hanya alamat tidak ikut berubah.
+    }
+  }
+
+  return (
+    <CatalogView
+      products={products}
+      categories={categories}
+      category={category}
+      query={query}
+      onCategoryChange={selectCategory}
+      onQueryChange={setQuery}
+    />
   );
 }

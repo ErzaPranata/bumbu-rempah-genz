@@ -1,7 +1,9 @@
-import { CatalogBrowser } from "@/components/CatalogBrowser";
+import { Suspense } from "react";
+import { CatalogBrowser, CatalogView } from "@/components/CatalogBrowser";
 import { catalog } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/seo";
 
+// Alamat dengan ?kategori=... tetap menunjuk canonical /produk.
 export const metadata = pageMetadata({
   title: "Semua produk",
   description: "Daftar rempah lengkap dengan pilihan ukuran kemasan.",
@@ -16,10 +18,23 @@ export default function ProductsPage() {
         Cari berdasarkan nama atau pilih kategori.
       </p>
       <div className="mt-8">
-        <CatalogBrowser
-          products={catalog.products}
-          categories={catalog.categories}
-        />
+        {/* useSearchParams di CatalogBrowser butuh Suspense. Halaman tetap statis dan
+            HTML awalnya berisi seluruh katalog (fallback), jadi tetap terbaca mesin pencari. */}
+        <Suspense
+          fallback={
+            <CatalogView
+              products={catalog.products}
+              categories={catalog.categories}
+              category={null}
+              query=""
+            />
+          }
+        >
+          <CatalogBrowser
+            products={catalog.products}
+            categories={catalog.categories}
+          />
+        </Suspense>
       </div>
     </div>
   );
