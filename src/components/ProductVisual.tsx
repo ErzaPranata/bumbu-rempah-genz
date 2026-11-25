@@ -7,11 +7,12 @@ type Props = {
   image: string | null;
   pigment: string;
   sizes: string;
-  priority?: boolean;
+  /** Muat lebih awal (gambar utama di atas lipatan). Pengganti `priority` yang deprecated di Next 16. */
+  preload?: boolean;
 };
 
 /** Foto produk. Jika belum ada foto, tampil gundukan pigmen sebagai pengganti. */
-export function ProductVisual({ name, image, pigment, sizes, priority }: Props) {
+export function ProductVisual({ name, image, pigment, sizes, preload }: Props) {
   return (
     <div
       className="pigment-tile relative aspect-square w-full overflow-hidden rounded-lg"
@@ -23,7 +24,7 @@ export function ProductVisual({ name, image, pigment, sizes, priority }: Props) 
           alt={name}
           fill
           sizes={sizes}
-          priority={priority}
+          preload={preload}
           className="object-cover"
         />
       ) : (

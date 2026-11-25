@@ -90,7 +90,7 @@ export default async function ProductPage({ params }: Props) {
             image={product.images.length > 0 ? product.images[0] : null}
             pigment={product.pigment}
             sizes="(min-width: 48rem) 30rem, 100vw"
-            priority
+            preload
           />
           {product.images.length > 1 && (
             <ul className="grid grid-cols-3 gap-3">
