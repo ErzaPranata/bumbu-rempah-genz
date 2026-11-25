@@ -28,6 +28,12 @@ Terminal Mac atau Linux: sama, tetapi `cp .env.example .env.local`.
 | `pnpm build` | build produksi. Menjalankan `validate` lebih dulu |
 | `pnpm og:default` | buat ulang `public/og-default.png` (lihat "Pratinjau link") |
 
+## Yang dilihat pembeli
+
+- **Pesan sekarang:** di halaman produk, satu ketukan menambahkan ukuran dan jumlah pilihan ke keranjang lalu membuka keranjang. "Tambah ke keranjang" tetap ada untuk belanja beberapa produk.
+- **Filter kategori di alamat:** memilih kategori di `/produk` mengubah alamat menjadi `/produk?kategori=rempah-utuh` (slug dari `categories.json`). Alamat itu bisa dibagikan, dan tombol Kembali dari halaman produk mengembalikan filternya.
+- **Ingat nama dan alamat:** kotak centang di form keranjang, tidak aktif secara bawaan. Bila dicentang, nama dan alamat disimpan di browser pembeli saat pesanan dikirim dan terisi sendiri di pesanan berikutnya. Data hanya ada di perangkat pembeli (localStorage), tidak dikirim ke server dan tidak bisa Anda lihat. Melepas centang menghapusnya. Catatan pesanan tidak disimpan.
+
 ## Mengelola produk
 
 Semua data ada di dua file. Ubah, jalankan `pnpm validate`, commit, push, dan situs ter-deploy ulang. Jika data salah, build gagal dan situs yang sedang tayang tidak tertimpa.
@@ -142,6 +148,8 @@ scripts/                 validate-data.ts (dipakai build), make-og-default.tsx
 src/lib/schema.ts        aturan validasi Zod
 src/lib/catalog.ts       memuat dan memeriksa data (server saja)
 src/lib/seo.ts           metadata halaman (judul, canonical, Open Graph)
+src/lib/catalog-filter.ts      filter kategori di alamat (?kategori=slug)
+src/lib/customer-storage.ts    nama dan alamat pembeli (opt-in, localStorage)
 src/lib/whatsapp.ts      format pesan dan tautan wa.me
 src/store/cart.ts        keranjang (localStorage: hanya variantId dan qty)
 src/components/          komponen UI

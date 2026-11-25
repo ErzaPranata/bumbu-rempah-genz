@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMemo, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
+import { clearCustomer, loadCustomer, saveCustomer } from "@/lib/customer-storage";
 import { site } from "@/lib/site";
 import {
   buildOrderMessage,
@@ -34,6 +35,11 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 
 export function CheckoutForm({ lines }: { lines: OrderLine[] }) {
   const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
+  // Form ini hanya dirender di browser (CartView menunggu keranjang terbaca dulu),
+  // jadi aman membaca localStorage langsung saat pertama tampil.
+  const [saved] = useState(() => loadCustomer());
+  const [remember, setRemember] = useState(saved !== null);
+  const [hasSaved, setHasSaved] = useState(saved !== null);
 
   const {
     register,
@@ -43,7 +49,11 @@ export function CheckoutForm({ lines }: { lines: OrderLine[] }) {
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
     mode: "onChange",
-    defaultValues: { name: "", address: "", notes: "" },
+    defaultValues: {
+      name: saved?.name ?? "",
+      address: saved?.address ?? "",
+      notes: "",
+    },
   });
 
   const name = useWatch({ control, name: "name" });
@@ -75,7 +85,23 @@ export function CheckoutForm({ lines }: { lines: OrderLine[] }) {
 
   const tooLong = message !== null && message.length > SOFT_MESSAGE_LIMIT;
 
+  /** Dipanggil saat pembeli menekan tombol kirim, salin, atau buka WhatsApp. */
+  function rememberIfChosen() {
+    if (!remember) return;
+    saveCustomer({ name: name.trim(), address: address.trim() });
+    setHasSaved(true);
+  }
+
+  function toggleRemember(next: boolean) {
+    setRemember(next);
+    if (!next) {
+      clearCustomer();
+      setHasSaved(false);
+    }
+  }
+
   async function copyMessage() {
+    rememberIfChosen();
     if (!message) return;
     try {
       await navigator.clipboard.writeText(message);
@@ -140,6 +166,31 @@ export function CheckoutForm({ lines }: { lines: OrderLine[] }) {
         <FieldError id="notes-error" message={errors.notes?.message} />
       </div>
 
+      <div>
+        <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1.5">
+          <input
+            type="checkbox"
+            checked={remember}
+            onChange={(e) => toggleRemember(e.target.checked)}
+            className="mt-0.5 size-5 shrink-0 accent-pandan"
+          />
+          <span>
+            Ingat nama dan alamat saya di browser ini
+            <span className="block text-sm text-ink-soft">
+              Dipakai untuk mengisi form pesanan berikutnya. Disimpan saat Anda
+              mengirim pesanan, hanya di perangkat ini, dan tidak dikirim ke
+              mana pun.
+            </span>
+          </span>
+        </label>
+        {hasSaved && (
+          <p className="text-sm text-ink-soft" role="status">
+            Data tersimpan di browser ini. Hilangkan centang untuk
+            menghapusnya.
+          </p>
+        )}
+      </div>
+
       {message === null && (
         <button type="submit" className="btn btn-primary w-full">
           Kirim pesanan lewat WhatsApp
@@ -152,6 +203,7 @@ export function CheckoutForm({ lines }: { lines: OrderLine[] }) {
           target="_blank"
           rel="noopener noreferrer"
           className="btn btn-primary w-full"
+          onClick={rememberIfChosen}
         >
           Kirim pesanan lewat WhatsApp
         </a>
@@ -179,6 +231,7 @@ export function CheckoutForm({ lines }: { lines: OrderLine[] }) {
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary"
+              onClick={rememberIfChosen}
             >
               Buka WhatsApp
             </a>

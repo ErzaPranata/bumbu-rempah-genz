@@ -22,6 +22,9 @@ Jalankan typecheck, lint, validate, test, test:e2e, dan build sebelum menyatakan
 - Satu produk punya banyak varian ukuran. ID varian unik di seluruh katalog dan stabil, karena keranjang pembeli menyimpannya.
 - Satu produk bisa masuk banyak kategori (`categories` berisi slug).
 - Keranjang di localStorage hanya menyimpan `{ variantId, qty }`. Harga, nama, dan stok selalu dibaca dari katalog terbaru.
+- Data pembeli (nama dan alamat) hanya disimpan di localStorage, kunci terpisah `toko-rempah-pembeli` (`src/lib/customer-storage.ts`), hanya bila pembeli mencentang "Ingat nama dan alamat saya" (tidak aktif secara bawaan), dan baru saat pesanan dikirim. Tidak pernah dikirim ke server. Catatan pesanan tidak disimpan.
+- Filter kategori di `/produk` tersimpan di alamat (`?kategori=slug`, lewat `history.replaceState`). Halaman tetap statis: `CatalogBrowser` dibungkus `<Suspense>` dengan fallback `CatalogView`. Canonical tetap `/produk`.
+- Halaman detail punya "Pesan sekarang" (tautan ke `/keranjang`, item ditambahkan di `onClick`) dan "Tambah ke keranjang".
 - Checkout: tautan `https://wa.me/<nomor>?text=...` dengan pesan terformat. Tombol kirim berupa tautan biasa, bukan `window.open` di handler async.
 - Tidak ada pembayaran online, login, atau database.
 
