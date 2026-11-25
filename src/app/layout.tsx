@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import { CartHydrator } from "@/components/CartHydrator";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -21,12 +22,8 @@ const sans = Figtree({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.name, template: `%s | ${site.name}` },
-  description: site.description,
-  openGraph: {
-    type: "website",
-    locale: "id_ID",
-    siteName: site.name,
-  },
+  // Bawaan untuk halaman tanpa metadata sendiri (404, keranjang). Halaman lain memakai pageMetadata().
+  ...pageMetadata({ description: site.description }),
 };
 
 export const viewport: Viewport = {

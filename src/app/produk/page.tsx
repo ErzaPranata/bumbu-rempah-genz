@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { CatalogBrowser } from "@/components/CatalogBrowser";
 import { catalog } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Semua produk",
   description: "Daftar rempah lengkap dengan pilihan ukuran kemasan.",
-  alternates: { canonical: "/produk" },
-};
+  path: "/produk",
+});
 
 export default function ProductsPage() {
   return (

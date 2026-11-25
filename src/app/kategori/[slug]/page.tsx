@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { PigmentDisc } from "@/components/PigmentDisc";
 import { ProductGrid } from "@/components/ProductGrid";
 import { catalog, getCategory, productsInCategory } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -17,11 +18,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const category = getCategory(slug);
   if (!category) return {};
-  return {
+  return pageMetadata({
     title: category.name,
-    description: category.description || undefined,
-    alternates: { canonical: `/kategori/${category.slug}` },
-  };
+    description:
+      category.description || `Rempah kategori ${category.name} dalam berbagai ukuran kemasan.`,
+    path: `/kategori/${category.slug}`,
+  });
 }
 
 export default async function CategoryPage({ params }: Props) {

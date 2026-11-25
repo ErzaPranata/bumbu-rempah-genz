@@ -2,6 +2,13 @@ import Link from "next/link";
 import { PigmentDisc } from "@/components/PigmentDisc";
 import { ProductGrid } from "@/components/ProductGrid";
 import { catalog, featuredProducts } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
+
+export const metadata = pageMetadata({
+  description: site.description,
+  path: "/",
+});
 
 const steps = [
   {

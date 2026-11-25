@@ -5,6 +5,7 @@ import { AddToCart } from "@/components/AddToCart";
 import { ProductVisual } from "@/components/ProductVisual";
 import { catalog, categoriesOf, getProduct } from "@/lib/catalog";
 import { availableVariants, isOrderable, priceRange } from "@/lib/product-utils";
+import { DEFAULT_OG_IMAGE, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -24,17 +25,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) return {};
-  const description = shorten(product.description, 155);
-  return {
+  // Gambar pratinjau datang dari opengraph-image.tsx di folder ini, jadi image: false.
+  return pageMetadata({
     title: product.name,
-    description,
-    alternates: { canonical: `/produk/${product.slug}` },
-    openGraph: {
-      title: product.name,
-      description,
-      images: product.images.length > 0 ? [product.images[0]] : undefined,
-    },
-  };
+    description: shorten(product.description, 155),
+    path: `/produk/${product.slug}`,
+    image: false,
+  });
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -50,7 +47,12 @@ export default async function ProductPage({ params }: Props) {
     "@type": "Product",
     name: product.name,
     description: product.description,
-    image: product.images.map((src) => `${site.url}${src}`),
+    url: `${site.url}/produk/${product.slug}`,
+    // Produk tanpa foto: pakai gambar bawaan, karena `image` kosong tidak valid untuk Google.
+    image:
+      product.images.length > 0
+        ? product.images.map((src) => `${site.url}${src}`)
+        : [`${site.url}${DEFAULT_OG_IMAGE.url}`],
     offers: range
       ? {
           "@type": "AggregateOffer",
@@ -59,12 +61,14 @@ export default async function ProductPage({ params }: Props) {
           highPrice: range.high,
           offerCount: availableVariants(product).length,
           availability: "https://schema.org/InStock",
+          url: `${site.url}/produk/${product.slug}`,
         }
       : {
           "@type": "Offer",
           priceCurrency: "IDR",
           price: Math.min(...product.variants.map((v) => v.price)),
           availability: "https://schema.org/OutOfStock",
+          url: `${site.url}/produk/${product.slug}`,
         },
   };
 

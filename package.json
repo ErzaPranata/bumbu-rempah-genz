@@ -12,6 +12,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "validate": "tsx scripts/validate-data.ts",
+    "og:default": "tsx scripts/make-og-default.tsx",
     "test": "vitest run",
     "test:e2e": "playwright test"
   },
