@@ -10,14 +10,18 @@ import type { CatalogProduct, Category, VariantRef } from "./types";
 
 const FALLBACK_PIGMENT = "#9AA08F";
 
-function loadCatalog(): { categories: Category[]; products: CatalogProduct[] } {
-  const parsedCategories = categoriesSchema.safeParse(categoriesRaw);
+/** Memvalidasi data mentah. Dipisah dari impor JSON supaya bisa dites dengan data palsu. */
+export function buildCatalog(
+  categoriesInput: unknown,
+  productsInput: unknown,
+): { categories: Category[]; products: CatalogProduct[] } {
+  const parsedCategories = categoriesSchema.safeParse(categoriesInput);
   if (!parsedCategories.success) {
     throw new Error(
       `data/categories.json tidak valid:\n${z.prettifyError(parsedCategories.error)}`,
     );
   }
-  const parsedProducts = productsSchema.safeParse(productsRaw);
+  const parsedProducts = productsSchema.safeParse(productsInput);
   if (!parsedProducts.success) {
     throw new Error(
       `data/products.json tidak valid:\n${z.prettifyError(parsedProducts.error)}`,
@@ -80,7 +84,7 @@ function loadCatalog(): { categories: Category[]; products: CatalogProduct[] } {
 }
 
 /** Dimuat dan divalidasi sekali. Data salah = build gagal dengan pesan yang jelas. */
-export const catalog = loadCatalog();
+export const catalog = buildCatalog(categoriesRaw, productsRaw);
 
 export const getProduct = (slug: string) =>
   catalog.products.find((p) => p.slug === slug);
@@ -106,9 +110,11 @@ export function featuredProducts(limit = 8): CatalogProduct[] {
 }
 
 /** Peta variantId -> info varian, untuk halaman keranjang. */
-export function buildVariantIndex(): Record<string, VariantRef> {
+export function buildVariantIndex(
+  products: CatalogProduct[] = catalog.products,
+): Record<string, VariantRef> {
   const index: Record<string, VariantRef> = {};
-  for (const p of catalog.products) {
+  for (const p of products) {
     for (const v of p.variants) {
       index[v.id] = {
         variantId: v.id,

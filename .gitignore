@@ -10,3 +10,7 @@ next-env.d.ts
 # env: simpan nilai asli di .env.local, jangan di-commit
 .env*
 !.env.example
+
+# test
+test-results
+playwright-report
