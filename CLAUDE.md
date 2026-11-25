@@ -8,9 +8,12 @@ Katalog produk rempah-rempah dengan checkout lewat WhatsApp. Pembeli tidak login
 - `pnpm typecheck`: `tsc --noEmit`
 - `pnpm lint`: ESLint
 - `pnpm validate`: validasi `data/*.json` dan file gambar yang dirujuk
-- `pnpm build`: build produksi (gagal jika data JSON salah atau `NEXT_PUBLIC_WHATSAPP_NUMBER` kosong)
+- `pnpm test`: tes unit (Vitest)
+- `pnpm test:e2e`: tes alur checkout (Playwright, 360 px dan desktop; build dan start sendiri di port 3100)
+- `pnpm build`: menjalankan `pnpm validate`, lalu build produksi. Gagal jika data JSON salah, file foto yang dirujuk tidak ada, atau salah satu dari `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_STORE_NAME`, `NEXT_PUBLIC_SITE_URL` kosong
+- `pnpm og:default`: buat ulang `public/og-default.png` (setelah mengganti nama toko, deskripsi, atau warna kategori)
 
-Jalankan typecheck, lint, validate, dan build sebelum menyatakan pekerjaan selesai.
+Jalankan typecheck, lint, validate, test, test:e2e, dan build sebelum menyatakan pekerjaan selesai.
 
 ## Keputusan final (tanya pemilik sebelum mengubah)
 
@@ -27,6 +30,9 @@ Jalankan typecheck, lint, validate, dan build sebelum menyatakan pekerjaan seles
 - Komponen client tidak boleh mengimpor `src/lib/catalog.ts` (menarik JSON dan Zod ke bundle browser). Pakai `import type` dari `src/lib/types.ts` atau fungsi murni dari `src/lib/product-utils.ts`. Server component mengirim data lewat props.
 - Variabel `NEXT_PUBLIC_*` harus ditulis utuh (`process.env.NEXT_PUBLIC_X`) agar tertanam saat build.
 - `params` di halaman Next.js adalah `Promise`; selalu `await`.
+- Metadata halaman selalu lewat `pageMetadata()` di `src/lib/seo.ts`. `openGraph` di halaman menggantikan seluruh `openGraph` layout, jadi jangan menulisnya langsung.
+- `next/image`: pakai `preload`, bukan `priority` (deprecated di Next 16).
+- Penulisan keranjang ke localStorage ditahan sampai `hydrateCart()` (`src/store/cart.ts`, dipanggil `CartHydrator`) selesai, supaya keranjang lama tidak tertimpa. Jangan menulis kunci `toko-rempah-cart` dari tempat lain.
 - Identifier dan komentar teknis boleh Inggris atau Indonesia, tetapi konsisten per file.
 
 ## Copy dan desain

@@ -20,14 +20,23 @@ export const site = {
     "Rempah dapur dalam berbagai ukuran kemasan. Pilih, isi keranjang, lalu pesan lewat WhatsApp.",
 };
 
-// Gagalkan build produksi jika nomor WhatsApp belum diisi, daripada
-// meluncurkan toko yang tombol pesannya tidak bisa dipakai.
-if (
-  typeof window === "undefined" &&
-  process.env.NODE_ENV === "production" &&
-  !site.whatsappNumber
-) {
-  throw new Error(
-    "NEXT_PUBLIC_WHATSAPP_NUMBER belum diisi. Isi di Environment Variables sebelum build (contoh: 6281234567890).",
-  );
+// Gagalkan build produksi jika salah satu dari tiga variabel wajib kosong, daripada
+// meluncurkan toko yang tombol pesannya mati, atau yang sitemap, canonical, dan
+// pratinjau link-nya menunjuk ke http://localhost:3000 (nilai bawaan SITE_URL).
+if (typeof window === "undefined" && process.env.NODE_ENV === "production") {
+  const missing: string[] = [];
+  if (!site.whatsappNumber) {
+    missing.push("NEXT_PUBLIC_WHATSAPP_NUMBER (contoh: 6281234567890)");
+  }
+  if (!process.env.NEXT_PUBLIC_STORE_NAME) {
+    missing.push("NEXT_PUBLIC_STORE_NAME (contoh: Toko Rempah)");
+  }
+  if (!process.env.NEXT_PUBLIC_SITE_URL) {
+    missing.push("NEXT_PUBLIC_SITE_URL (contoh: https://tokorempah.vercel.app)");
+  }
+  if (missing.length > 0) {
+    throw new Error(
+      `Environment Variables belum diisi:\n- ${missing.join("\n- ")}\nIsi di Vercel (Project > Settings > Environment Variables), lalu deploy ulang.`,
+    );
+  }
 }

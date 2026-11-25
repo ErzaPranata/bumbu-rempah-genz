@@ -10,6 +10,48 @@ import type { CatalogProduct, Category, VariantRef } from "./types";
 
 const FALLBACK_PIGMENT = "#9AA08F";
 
+// Pesan bawaan Zod (mis. "expected string, received number") dalam bahasa Indonesia.
+// Pesan khusus di schema.ts tidak terpengaruh.
+z.config(z.locales.id());
+
+/**
+ * Satu baris per masalah, menyebut produk atau kategorinya lewat slug (bukan
+ * nomor urut), contoh: `- produk "kunyit-bubuk", variants ke-1 > price: harga harus ...`.
+ */
+function describeIssues(
+  error: z.ZodError,
+  input: unknown,
+  kind: "produk" | "kategori",
+): string {
+  const rows = Array.isArray(input) ? input : [];
+  return error.issues
+    .map((issue) => {
+      const [index, ...rest] = issue.path;
+      const row = typeof index === "number" ? rows[index] : undefined;
+      const slug =
+        typeof row === "object" && row !== null && "slug" in row
+          ? String(row.slug)
+          : undefined;
+      const who = slug
+        ? `${kind} "${slug}"`
+        : typeof index === "number"
+          ? `${kind} ke-${index + 1}`
+          : kind;
+      // ["variants", 0, "price"] -> "variants ke-1 > price"
+      const parts: string[] = [];
+      for (const p of rest) {
+        if (typeof p === "number" && parts.length > 0) {
+          parts[parts.length - 1] += ` ke-${p + 1}`;
+        } else {
+          parts.push(String(p));
+        }
+      }
+      const where = parts.length > 0 ? `, ${parts.join(" > ")}` : "";
+      return `- ${who}${where}: ${issue.message}`;
+    })
+    .join("\n");
+}
+
 /** Memvalidasi data mentah. Dipisah dari impor JSON supaya bisa dites dengan data palsu. */
 export function buildCatalog(
   categoriesInput: unknown,
@@ -18,13 +60,13 @@ export function buildCatalog(
   const parsedCategories = categoriesSchema.safeParse(categoriesInput);
   if (!parsedCategories.success) {
     throw new Error(
-      `data/categories.json tidak valid:\n${z.prettifyError(parsedCategories.error)}`,
+      `data/categories.json tidak valid:\n${describeIssues(parsedCategories.error, categoriesInput, "kategori")}`,
     );
   }
   const parsedProducts = productsSchema.safeParse(productsInput);
   if (!parsedProducts.success) {
     throw new Error(
-      `data/products.json tidak valid:\n${z.prettifyError(parsedProducts.error)}`,
+      `data/products.json tidak valid:\n${describeIssues(parsedProducts.error, productsInput, "produk")}`,
     );
   }
 

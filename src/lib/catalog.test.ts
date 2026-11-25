@@ -90,6 +90,32 @@ describe("buildCatalog: data salah", () => {
     ).toThrow(/data\/products\.json tidak valid/);
   });
 
+  it("pesan error menyebut produk lewat slug dan field-nya, bukan nomor urut", () => {
+    let message = "";
+    try {
+      buildCatalog(categories, [
+        product("a"),
+        product("kunyit-bubuk", {
+          variants: [
+            { id: "k-1", label: "1", price: 5000 },
+            { id: "k-2", label: "2", price: 12000.5 },
+          ],
+        }),
+      ]);
+    } catch (error) {
+      message = (error as Error).message;
+    }
+    expect(message).toContain(
+      '- produk "kunyit-bubuk", variants ke-2 > price: harga harus bilangan bulat',
+    );
+  });
+
+  it("kategori salah ditunjuk lewat slug juga", () => {
+    expect(() =>
+      buildCatalog([{ slug: "bubuk", name: "", pigment: "#112233" }], []),
+    ).toThrow(/- kategori "bubuk", name:/);
+  });
+
   it("slug produk dobel", () => {
     expect(() =>
       buildCatalog(categories, [product("a"), product("a")]),
