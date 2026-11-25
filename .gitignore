@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+build
+next-env.d.ts
+*.tsbuildinfo
+.vercel
+.DS_Store
+
+# env: simpan nilai asli di .env.local, jangan di-commit
+.env*
+!.env.example

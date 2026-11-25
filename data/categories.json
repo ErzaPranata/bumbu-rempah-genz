@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "rempah-bubuk",
+    "name": "Rempah Bubuk",
+    "description": "Rempah yang sudah digiling halus, siap dicampur ke masakan.",
+    "pigment": "#D99A00"
+  },
+  {
+    "slug": "rempah-utuh",
+    "name": "Rempah Utuh",
+    "description": "Rempah utuh yang bisa digiling atau dipakai langsung sebagai aroma.",
+    "pigment": "#7A4A2B"
+  },
+  {
+    "slug": "bumbu-masak",
+    "name": "Bumbu Masak",
+    "description": "Rempah untuk bumbu dasar tumisan, gulai, dan sambal.",
+    "pigment": "#B93A24"
+  },
+  {
+    "slug": "wedang-dan-jamu",
+    "name": "Wedang dan Jamu",
+    "description": "Rempah untuk seduhan hangat dan ramuan rumahan.",
+    "pigment": "#4F7A3A"
+  }
+]

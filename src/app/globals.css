@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/*
+ * Palet: daun pandan sebagai warna utama, kunyit sebagai aksen kecil,
+ * cabai untuk peringatan. Latar sengaja hijau-abu dingin supaya warna
+ * pigmen rempah (kunyit, cabai, kayu manis) yang jadi pusat perhatian.
+ */
+@theme static {
+  --color-kapas: #f2f4ee;
+  --color-kertas: #fbfcf9;
+  --color-ink: #1c2b22;
+  --color-ink-soft: #4b5a50;
+  --color-pandan: #1f5a3c;
+  --color-pandan-dark: #164430;
+  --color-kunyit: #e6a100;
+  --color-cabai: #b93a24;
+  --color-garis: #d5dacd;
+}
+
+/* Font diisi lewat next/font di layout.tsx (variabel --font-bricolage dan --font-figtree). */
+@theme inline {
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-kapas);
+    color: var(--color-ink);
+  }
+
+  body {
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-pandan);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 64rem;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 40rem) {
+    .wrap {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    transition: background-color 150ms;
+  }
+
+  .btn-primary {
+    background-color: var(--color-pandan);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-pandan-dark);
+  }
+
+  .btn-quiet {
+    border: 1px solid var(--color-garis);
+    background-color: var(--color-kertas);
+  }
+
+  .btn-quiet:hover {
+    border-color: var(--color-pandan);
+  }
+
+  .field {
+    min-height: 2.75rem;
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid #aeb7a8;
+    background-color: var(--color-kertas);
+    padding: 0.625rem 0.75rem;
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: var(--color-cabai);
+  }
+
+  /* Gundukan rempah dilihat dari atas. Warna dikirim lewat --p. */
+  .pigment {
+    background:
+      radial-gradient(
+        circle at 34% 28%,
+        color-mix(in oklab, var(--p) 45%, white) 0%,
+        transparent 42%
+      ),
+      radial-gradient(
+        circle at 50% 50%,
+        color-mix(in oklab, var(--p) 92%, white) 0%,
+        var(--p) 55%,
+        color-mix(in oklab, var(--p) 72%, black) 100%
+      );
+    box-shadow: 0 14px 20px -12px color-mix(in oklab, var(--p) 80%, black);
+  }
+
+  /* Latar tile foto produk: tint tipis dari warna pigmen. */
+  .pigment-tile {
+    background-color: color-mix(in oklab, var(--p) 14%, var(--color-kertas));
+  }
+
+  /* Satu-satunya animasi otomatis: lingkaran pigmen di beranda jatuh bergantian. */
+  .tabur {
+    animation: tabur 650ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+}
+
+@keyframes tabur {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabur {
+    animation: none;
+  }
+}

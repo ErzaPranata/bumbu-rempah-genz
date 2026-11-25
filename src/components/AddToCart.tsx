@@ -1,0 +1,136 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { rupiah } from "@/lib/format";
+import { MAX_QTY } from "@/lib/limits";
+import { site } from "@/lib/site";
+import { chatUrl } from "@/lib/whatsapp";
+import { useCartStore } from "@/store/cart";
+import { QtyStepper } from "./QtyStepper";
+
+type VariantOption = {
+  id: string;
+  label: string;
+  price: number;
+  available: boolean;
+};
+
+type Props = {
+  productName: string;
+  variants: VariantOption[];
+  /** false jika produk dimatikan atau semua varian habis. */
+  orderable: boolean;
+};
+
+export function AddToCart({ productName, variants, orderable }: Props) {
+  const add = useCartStore((s) => s.add);
+  const [variantId, setVariantId] = useState(
+    () => variants.find((v) => v.available)?.id ?? "",
+  );
+  const [qty, setQty] = useState(1);
+  const [added, setAdded] = useState(false);
+
+  const selected = variants.find((v) => v.id === variantId);
+
+  if (!orderable || !selected) {
+    return (
+      <div className="rounded-lg border border-garis bg-kertas p-4">
+        <p className="font-semibold text-cabai">Stok sedang habis.</p>
+        {site.whatsappNumber && (
+          <p className="mt-1">
+            <a
+              href={chatUrl(site.whatsappNumber)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-pandan"
+            >
+              Tanya kapan tersedia lagi
+            </a>
+          </p>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      <fieldset>
+        <legend className="mb-2 font-semibold">Ukuran kemasan</legend>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {variants.map((v) => (
+            <label
+              key={v.id}
+              className={
+                v.available ? "cursor-pointer" : "cursor-not-allowed opacity-50"
+              }
+            >
+              <input
+                type="radio"
+                name="variant"
+                value={v.id}
+                checked={v.id === variantId}
+                disabled={!v.available}
+                onChange={() => {
+                  setVariantId(v.id);
+                  setAdded(false);
+                }}
+                className="peer sr-only"
+              />
+              <span className="block rounded-lg border border-garis bg-kertas px-3 py-2.5 transition-colors peer-checked:border-pandan peer-checked:bg-pandan/10 peer-checked:ring-2 peer-checked:ring-pandan peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-pandan">
+                <span className="block font-semibold">{v.label}</span>
+                <span className="block text-sm text-ink-soft">
+                  {v.available ? rupiah(v.price) : "Habis"}
+                </span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div aria-live="polite">
+        <p className="font-display text-3xl font-bold tabular-nums">
+          {rupiah(selected.price * qty)}
+        </p>
+        {qty > 1 && (
+          <p className="text-sm text-ink-soft">
+            {qty} x {rupiah(selected.price)}
+          </p>
+        )}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-3">
+        <QtyStepper
+          label={`Jumlah ${productName} ${selected.label}`}
+          value={qty}
+          max={MAX_QTY}
+          onChange={(n) => {
+            setQty(Math.min(MAX_QTY, Math.max(1, n)));
+            setAdded(false);
+          }}
+        />
+        <button
+          type="button"
+          className="btn btn-primary flex-1 sm:flex-none"
+          onClick={() => {
+            add(selected.id, qty);
+            setAdded(true);
+          }}
+        >
+          Tambah ke keranjang
+        </button>
+      </div>
+
+      <p role="status" className="min-h-6 text-sm">
+        {added && (
+          <>
+            Ditambahkan ke keranjang.{" "}
+            <Link href="/keranjang" className="font-semibold underline">
+              Lihat keranjang
+            </Link>
+          </>
+        )}
+      </p>
+    </div>
+  );
+}

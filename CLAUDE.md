@@ -1,0 +1,36 @@
+# Toko Rempah
+
+Katalog produk rempah-rempah dengan checkout lewat WhatsApp. Pembeli tidak login. Tidak ada backend, database, atau CMS. Satu pemilik toko mengelola produk dengan mengedit `data/*.json`, lalu push untuk deploy.
+
+## Perintah
+
+- `pnpm dev`: server development
+- `pnpm typecheck`: `tsc --noEmit`
+- `pnpm lint`: ESLint
+- `pnpm validate`: validasi `data/*.json` dan file gambar yang dirujuk
+- `pnpm build`: build produksi (gagal jika data JSON salah atau `NEXT_PUBLIC_WHATSAPP_NUMBER` kosong)
+
+Jalankan typecheck, lint, validate, dan build sebelum menyatakan pekerjaan selesai.
+
+## Keputusan final (tanya pemilik sebelum mengubah)
+
+- Stack: Next.js App Router, TypeScript, Tailwind v4, Zustand (keranjang), React Hook Form + Zod (form), pnpm.
+- Data produk: `data/categories.json` dan `data/products.json`, divalidasi Zod saat build (`src/lib/schema.ts`, `src/lib/catalog.ts`). Maksimal sekitar 50 produk.
+- Satu produk punya banyak varian ukuran. ID varian unik di seluruh katalog dan stabil, karena keranjang pembeli menyimpannya.
+- Satu produk bisa masuk banyak kategori (`categories` berisi slug).
+- Keranjang di localStorage hanya menyimpan `{ variantId, qty }`. Harga, nama, dan stok selalu dibaca dari katalog terbaru.
+- Checkout: tautan `https://wa.me/<nomor>?text=...` dengan pesan terformat. Tombol kirim berupa tautan biasa, bukan `window.open` di handler async.
+- Tidak ada pembayaran online, login, atau database.
+
+## Aturan kode
+
+- Komponen client tidak boleh mengimpor `src/lib/catalog.ts` (menarik JSON dan Zod ke bundle browser). Pakai `import type` dari `src/lib/types.ts` atau fungsi murni dari `src/lib/product-utils.ts`. Server component mengirim data lewat props.
+- Variabel `NEXT_PUBLIC_*` harus ditulis utuh (`process.env.NEXT_PUBLIC_X`) agar tertanam saat build.
+- `params` di halaman Next.js adalah `Promise`; selalu `await`.
+- Identifier dan komentar teknis boleh Inggris atau Indonesia, tetapi konsisten per file.
+
+## Copy dan desain
+
+- Semua teks untuk pembeli dalam bahasa Indonesia sederhana, huruf kapital kalimat biasa. Tombol menyebut aksinya ("Tambah ke keranjang", "Kirim pesanan lewat WhatsApp"). Error menjelaskan masalah dan cara memperbaikinya.
+- Arah visual: lingkaran pigmen rempah (`PigmentDisc`) sebagai elemen khas, palet pandan/kunyit/cabai di atas latar hijau-abu (`@theme` di `globals.css`), Bricolage Grotesque untuk judul dan Figtree untuk isi. Jangan ganti ke krem + terakota + serif. Jangan tambah animasi otomatis selain `tabur` di beranda.
+- Kualitas minimum: kontras WCAG AA, fokus keyboard terlihat, target sentuh minimal 44 px, `prefers-reduced-motion` dihormati, layout nyaman di lebar 360 px.
