@@ -153,6 +153,39 @@ describe("buildCatalog: data salah", () => {
     ).toThrow(/data\/products\.json tidak valid/);
   });
 
+  it("berat (grams) desimal atau nol ditolak", () => {
+    expect(() =>
+      buildCatalog(categories, [
+        product("a", { variants: [{ id: "a-1", label: "1", price: 1000, grams: 2.5 }] }),
+      ]),
+    ).toThrow(/variants ke-1 > grams: berat harus bilangan bulat/);
+    expect(() =>
+      buildCatalog(categories, [
+        product("a", { variants: [{ id: "a-1", label: "1", price: 1000, grams: 0 }] }),
+      ]),
+    ).toThrow(/berat harus lebih dari 0/);
+  });
+
+  it("profil rasa: nilai di luar 0 sampai 5 dan nama rasa salah ketik ditolak", () => {
+    expect(() =>
+      buildCatalog(categories, [product("a", { profile: { pedas: 6 } })]),
+    ).toThrow(/profile > pedas: nilai rasa paling besar 5/);
+    expect(() =>
+      buildCatalog(categories, [product("a", { profile: { pedes: 3 } })]),
+    ).toThrow(/produk "a", profile: .*pedes/);
+  });
+
+  it("profil rasa dan grams yang benar diterima", () => {
+    const { products } = buildCatalog(categories, [
+      product("a", {
+        profile: { pedas: 0, harum: 5 },
+        variants: [{ id: "a-1", label: "1 kg", price: 90000, grams: 1000 }],
+      }),
+    ]);
+    expect(products[0].profile).toEqual({ pedas: 0, harum: 5 });
+    expect(products[0].variants[0].grams).toBe(1000);
+  });
+
   it("melaporkan semua masalah sekaligus", () => {
     let message = "";
     try {

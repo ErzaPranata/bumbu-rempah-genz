@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/AddToCart";
+import { FlavorProfile } from "@/components/FlavorProfile";
 import { ProductVisual } from "@/components/ProductVisual";
 import { catalog, categoriesOf, getProduct } from "@/lib/catalog";
 import { availableVariants, isOrderable, priceRange } from "@/lib/product-utils";
@@ -132,6 +133,10 @@ export default async function ProductPage({ params }: Props) {
               variants={product.variants}
               orderable={isOrderable(product)}
             />
+          </div>
+          {/* Setelah tombol beli, supaya di HP pembeli tidak perlu menggulir lebih jauh untuk memesan. */}
+          <div className="mt-4 border-t border-garis pt-6 empty:hidden">
+            <FlavorProfile profile={product.profile} pigment={product.pigment} />
           </div>
         </div>
       </div>
