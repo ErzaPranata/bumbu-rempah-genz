@@ -29,7 +29,29 @@ export const variantSchema = z.object({
     .number()
     .int("harga harus bilangan bulat tanpa desimal (contoh: 12000)")
     .positive("harga harus lebih dari 0"),
+  /** Opsional. Berat isi dalam gram, untuk "Rp ... per 100 g" dan label hemat. 1 kg = 1000. */
+  grams: z
+    .number()
+    .int("berat harus bilangan bulat gram tanpa desimal (contoh: 250)")
+    .positive("berat harus lebih dari 0")
+    .optional(),
   available: z.boolean().default(true),
+});
+
+/** Skala 0 sampai 5. */
+const flavorLevel = z
+  .number()
+  .int("nilai rasa harus bilangan bulat 0 sampai 5")
+  .min(0, "nilai rasa paling kecil 0")
+  .max(5, "nilai rasa paling besar 5");
+
+/** Opsional. Hanya rasa yang diisi yang tampil. Kunci lain (salah ketik) ditolak. */
+export const flavorProfileSchema = z.strictObject({
+  pedas: flavorLevel.optional(),
+  hangat: flavorLevel.optional(),
+  harum: flavorLevel.optional(),
+  manis: flavorLevel.optional(),
+  pahit: flavorLevel.optional(),
 });
 
 export const productSchema = z.object({
@@ -44,6 +66,7 @@ export const productSchema = z.object({
   images: z.array(z.string().startsWith("/images/")).default([]),
   featured: z.boolean().default(false),
   available: z.boolean().default(true),
+  profile: flavorProfileSchema.optional(),
   variants: z.array(variantSchema).min(1),
 });
 

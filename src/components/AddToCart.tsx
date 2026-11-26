@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { rupiah } from "@/lib/format";
 import { MAX_QTY } from "@/lib/limits";
+import { pricePer100g, savingsPercent } from "@/lib/product-utils";
 import { site } from "@/lib/site";
 import { chatUrl } from "@/lib/whatsapp";
 import { useCartStore } from "@/store/cart";
@@ -13,6 +14,7 @@ type VariantOption = {
   id: string;
   label: string;
   price: number;
+  grams?: number;
   available: boolean;
 };
 
@@ -58,33 +60,47 @@ export function AddToCart({ productName, variants, orderable }: Props) {
       <fieldset>
         <legend className="mb-2 font-semibold">Ukuran kemasan</legend>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {variants.map((v) => (
-            <label
-              key={v.id}
-              className={
-                v.available ? "cursor-pointer" : "cursor-not-allowed opacity-50"
-              }
-            >
-              <input
-                type="radio"
-                name="variant"
-                value={v.id}
-                checked={v.id === variantId}
-                disabled={!v.available}
-                onChange={() => {
-                  setVariantId(v.id);
-                  setAdded(false);
-                }}
-                className="peer sr-only"
-              />
-              <span className="block rounded-lg border border-garis-kuat bg-kertas px-3 py-2.5 transition-colors hover:border-pandan peer-checked:border-pandan peer-checked:bg-pandan/10 peer-checked:ring-2 peer-checked:ring-pandan peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-pandan">
-                <span className="block font-semibold">{v.label}</span>
-                <span className="block text-sm text-ink-soft">
-                  {v.available ? rupiah(v.price) : "Habis"}
+          {variants.map((v) => {
+            const per100 = v.available ? pricePer100g(v) : null;
+            const saving = savingsPercent(v, variants);
+            return (
+              <label
+                key={v.id}
+                className={
+                  v.available ? "cursor-pointer" : "cursor-not-allowed opacity-50"
+                }
+              >
+                <input
+                  type="radio"
+                  name="variant"
+                  value={v.id}
+                  checked={v.id === variantId}
+                  disabled={!v.available}
+                  onChange={() => {
+                    setVariantId(v.id);
+                    setAdded(false);
+                  }}
+                  className="peer sr-only"
+                />
+                <span className="block h-full rounded-lg border border-garis-kuat bg-kertas px-3 py-2.5 transition-colors hover:border-pandan peer-checked:border-pandan peer-checked:bg-pandan/10 peer-checked:ring-2 peer-checked:ring-pandan peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-pandan">
+                  <span className="block font-semibold">{v.label}</span>
+                  <span className="block text-sm text-ink-soft">
+                    {v.available ? rupiah(v.price) : "Habis"}
+                  </span>
+                  {per100 !== null && (
+                    <span className="mt-1 block text-xs text-ink-soft">
+                      {rupiah(per100)} per 100 g
+                    </span>
+                  )}
+                  {saving !== null && (
+                    <span className="mt-1.5 inline-block rounded-full bg-kunyit px-2 py-0.5 text-xs font-semibold text-ink">
+                      Hemat {saving}%
+                    </span>
+                  )}
                 </span>
-              </span>
-            </label>
-          ))}
+              </label>
+            );
+          })}
         </div>
       </fieldset>
 

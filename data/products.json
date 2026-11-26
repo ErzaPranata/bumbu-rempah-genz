@@ -9,10 +9,10 @@
     "featured": true,
     "available": true,
     "variants": [
-      { "id": "kunyit-bubuk-100g", "label": "100 g", "price": 12000 },
-      { "id": "kunyit-bubuk-250g", "label": "250 g", "price": 26000 },
-      { "id": "kunyit-bubuk-500g", "label": "500 g", "price": 48000 },
-      { "id": "kunyit-bubuk-1kg", "label": "1 kg", "price": 90000 }
+      { "id": "kunyit-bubuk-100g", "label": "100 g", "price": 12000, "grams": 100 },
+      { "id": "kunyit-bubuk-250g", "label": "250 g", "price": 26000, "grams": 250 },
+      { "id": "kunyit-bubuk-500g", "label": "500 g", "price": 48000, "grams": 500 },
+      { "id": "kunyit-bubuk-1kg", "label": "1 kg", "price": 90000, "grams": 1000 }
     ]
   },
   {
@@ -25,9 +25,9 @@
     "featured": false,
     "available": true,
     "variants": [
-      { "id": "jahe-bubuk-100g", "label": "100 g", "price": 15000 },
-      { "id": "jahe-bubuk-250g", "label": "250 g", "price": 34000 },
-      { "id": "jahe-bubuk-500g", "label": "500 g", "price": 62000 }
+      { "id": "jahe-bubuk-100g", "label": "100 g", "price": 15000, "grams": 100 },
+      { "id": "jahe-bubuk-250g", "label": "250 g", "price": 34000, "grams": 250 },
+      { "id": "jahe-bubuk-500g", "label": "500 g", "price": 62000, "grams": 500 }
     ]
   },
   {
@@ -40,9 +40,9 @@
     "featured": false,
     "available": true,
     "variants": [
-      { "id": "ketumbar-bubuk-100g", "label": "100 g", "price": 10000 },
-      { "id": "ketumbar-bubuk-250g", "label": "250 g", "price": 22000 },
-      { "id": "ketumbar-bubuk-500g", "label": "500 g", "price": 40000 }
+      { "id": "ketumbar-bubuk-100g", "label": "100 g", "price": 10000, "grams": 100 },
+      { "id": "ketumbar-bubuk-250g", "label": "250 g", "price": 22000, "grams": 250 },
+      { "id": "ketumbar-bubuk-500g", "label": "500 g", "price": 40000, "grams": 500 }
     ]
   },
   {
@@ -55,9 +55,9 @@
     "featured": true,
     "available": true,
     "variants": [
-      { "id": "cabai-bubuk-100g", "label": "100 g", "price": 18000 },
-      { "id": "cabai-bubuk-250g", "label": "250 g", "price": 42000 },
-      { "id": "cabai-bubuk-500g", "label": "500 g", "price": 78000 }
+      { "id": "cabai-bubuk-100g", "label": "100 g", "price": 18000, "grams": 100 },
+      { "id": "cabai-bubuk-250g", "label": "250 g", "price": 42000, "grams": 250 },
+      { "id": "cabai-bubuk-500g", "label": "500 g", "price": 78000, "grams": 500 }
     ]
   },
   {
@@ -70,9 +70,9 @@
     "featured": false,
     "available": true,
     "variants": [
-      { "id": "merica-hitam-utuh-50g", "label": "50 g", "price": 14000 },
-      { "id": "merica-hitam-utuh-100g", "label": "100 g", "price": 26000 },
-      { "id": "merica-hitam-utuh-250g", "label": "250 g", "price": 60000 }
+      { "id": "merica-hitam-utuh-50g", "label": "50 g", "price": 14000, "grams": 50 },
+      { "id": "merica-hitam-utuh-100g", "label": "100 g", "price": 26000, "grams": 100 },
+      { "id": "merica-hitam-utuh-250g", "label": "250 g", "price": 60000, "grams": 250 }
     ]
   },
   {
@@ -85,9 +85,9 @@
     "featured": true,
     "available": true,
     "variants": [
-      { "id": "cengkeh-50g", "label": "50 g", "price": 20000 },
-      { "id": "cengkeh-100g", "label": "100 g", "price": 38000 },
-      { "id": "cengkeh-250g", "label": "250 g", "price": 90000 }
+      { "id": "cengkeh-50g", "label": "50 g", "price": 20000, "grams": 50 },
+      { "id": "cengkeh-100g", "label": "100 g", "price": 38000, "grams": 100 },
+      { "id": "cengkeh-250g", "label": "250 g", "price": 90000, "grams": 250 }
     ]
   },
   {
@@ -100,8 +100,8 @@
     "featured": true,
     "available": true,
     "variants": [
-      { "id": "kayu-manis-batang-100g", "label": "100 g", "price": 22000 },
-      { "id": "kayu-manis-batang-250g", "label": "250 g", "price": 50000 }
+      { "id": "kayu-manis-batang-100g", "label": "100 g", "price": 22000, "grams": 100 },
+      { "id": "kayu-manis-batang-250g", "label": "250 g", "price": 50000, "grams": 250 }
     ]
   },
   {
@@ -114,8 +114,8 @@
     "featured": false,
     "available": true,
     "variants": [
-      { "id": "pala-utuh-50g", "label": "50 g", "price": 25000 },
-      { "id": "pala-utuh-100g", "label": "100 g", "price": 48000, "available": false }
+      { "id": "pala-utuh-50g", "label": "50 g", "price": 25000, "grams": 50 },
+      { "id": "pala-utuh-100g", "label": "100 g", "price": 48000, "grams": 100, "available": false }
     ]
   }
 ]
