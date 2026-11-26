@@ -32,6 +32,9 @@ Terminal Mac atau Linux: sama, tetapi `cp .env.example .env.local`.
 
 - **Pesan sekarang:** di halaman produk, satu ketukan menambahkan ukuran dan jumlah pilihan ke keranjang lalu membuka keranjang. "Tambah ke keranjang" tetap ada untuk belanja beberapa produk.
 - **Filter kategori di alamat:** memilih kategori di `/produk` mengubah alamat menjadi `/produk?kategori=rempah-utuh` (slug dari `categories.json`). Alamat itu bisa dibagikan, dan tombol Kembali dari halaman produk mengembalikan filternya.
+- **Harga per 100 g dan hemat:** pilihan ukuran menampilkan "Rp 9.000 per 100 g" dan "Hemat 25%" dibanding ukuran yang paling mahal per gram. Muncul bila varian diisi `grams` (lihat di bawah).
+- **Profil rasa:** skala pedas, hangat, harum, manis, dan pahit (0 sampai 5) di halaman produk, digambar sebagai butir warna rempahnya. Muncul bila produk diisi `profile`.
+- **Kode pesanan:** setiap pesan WhatsApp memuat baris `Kode pesanan: 261126-K7QA` (tanggal + 4 huruf acak), dan pembeli melihat kode yang sama di layar setelah menekan kirim. Pakai kode ini untuk merujuk pesanan di chat. Kode dibuat di HP pembeli, jadi bukan nomor urut; satu kunjungan halaman keranjang memakai satu kode.
 - **Ingat nama dan alamat:** kotak centang di form keranjang, tidak aktif secara bawaan. Bila dicentang, nama dan alamat disimpan di browser pembeli saat pesanan dikirim dan terisi sendiri di pesanan berikutnya. Data hanya ada di perangkat pembeli (localStorage), tidak dikirim ke server dan tidak bisa Anda lihat. Melepas centang menghapusnya. Catatan pesanan tidak disimpan.
 
 ## Mengelola produk
@@ -64,9 +67,10 @@ Tambahkan satu objek di dalam daftar:
   "images": ["/images/products/kunyit-bubuk/1.webp"],
   "featured": true,
   "available": true,
+  "profile": { "hangat": 2, "harum": 2, "pahit": 2 },
   "variants": [
-    { "id": "kunyit-bubuk-100g", "label": "100 g", "price": 12000 },
-    { "id": "kunyit-bubuk-250g", "label": "250 g", "price": 26000 }
+    { "id": "kunyit-bubuk-100g", "label": "100 g", "price": 12000, "grams": 100 },
+    { "id": "kunyit-bubuk-250g", "label": "250 g", "price": 26000, "grams": 250 }
   ]
 }
 ```
@@ -76,6 +80,7 @@ Tambahkan satu objek di dalam daftar:
 - `pigment`: opsional. Kosong berarti memakai warna kategori pertama.
 - `featured: true` memunculkan produk di beranda.
 - `available: false` menandai seluruh produk habis.
+- `profile`: opsional. Nilai 0 sampai 5 untuk `pedas`, `hangat`, `harum`, `manis`, `pahit`. Isi hanya yang relevan; yang tidak diisi tidak tampil. Nama lain (mis. `pedes`) ditolak `pnpm validate`.
 - Satu produk boleh sampai puluhan varian, tetapi cukup 2 sampai 5 ukuran agar kartu produk tetap rapi. Total katalog sekitar 50 produk.
 
 ### Menambah varian (ukuran kemasan)
@@ -83,12 +88,13 @@ Tambahkan satu objek di dalam daftar:
 Tambahkan objek di `variants` milik produk itu:
 
 ```json
-{ "id": "kunyit-bubuk-500g", "label": "500 g", "price": 48000 }
+{ "id": "kunyit-bubuk-500g", "label": "500 g", "price": 48000, "grams": 500 }
 ```
 
 - `id`: **unik di seluruh katalog dan jangan diubah** setelah toko tayang, karena keranjang di HP pembeli menyimpannya. Jangan pakai ulang ID untuk barang lain. Pola yang aman: `<slug-produk>-<ukuran>`.
 - `label`: tampil ke pembeli. Tidak boleh sama dengan label varian lain di produk yang sama.
 - `price`: rupiah, bilangan bulat, tanpa titik (`12000`, bukan `12.000` atau `12000.5`).
+- `grams`: opsional, berat isi dalam gram (1 kg = `1000`). Dipakai untuk "per 100 g" dan label hemat. Isi di semua ukuran satu produk supaya perbandingannya benar.
 - Satu ukuran habis: tambahkan `"available": false`. Ukuran itu tampil "Habis" dan tidak bisa dipilih. Jika semua ukuran habis, produk tampil "Stok habis".
 - Menghapus varian atau mengubah harga aman: pembeli yang sudah memasukkannya ke keranjang melihat harga terbaru atau pemberitahuan "tidak bisa dipesan lagi". Harga tidak pernah tersimpan di HP pembeli.
 

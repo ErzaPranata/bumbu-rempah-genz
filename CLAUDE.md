@@ -25,6 +25,8 @@ Jalankan typecheck, lint, validate, test, test:e2e, dan build sebelum menyatakan
 - Data pembeli (nama dan alamat) hanya disimpan di localStorage, kunci terpisah `toko-rempah-pembeli` (`src/lib/customer-storage.ts`), hanya bila pembeli mencentang "Ingat nama dan alamat saya" (tidak aktif secara bawaan), dan baru saat pesanan dikirim. Tidak pernah dikirim ke server. Catatan pesanan tidak disimpan.
 - Filter kategori di `/produk` tersimpan di alamat (`?kategori=slug`, lewat `history.replaceState`). Halaman tetap statis: `CatalogBrowser` dibungkus `<Suspense>` dengan fallback `CatalogView`. Canonical tetap `/produk`.
 - Halaman detail punya "Pesan sekarang" (tautan ke `/keranjang`, item ditambahkan di `onClick`) dan "Tambah ke keranjang".
+- Varian boleh punya `grams` (harga per 100 g dan label hemat, `src/lib/product-utils.ts`). Produk boleh punya `profile` (pedas, hangat, harum, manis, pahit; 0 sampai 5). Keduanya opsional.
+- Pesan WhatsApp memuat `Kode pesanan: YYMMDD-XXXX` (`createOrderCode` di `src/lib/whatsapp.ts`), satu kode per kunjungan halaman keranjang, ditampilkan juga ke pembeli setelah kirim.
 - Checkout: tautan `https://wa.me/<nomor>?text=...` dengan pesan terformat. Tombol kirim berupa tautan biasa, bukan `window.open` di handler async.
 - Tidak ada pembayaran online, login, atau database.
 

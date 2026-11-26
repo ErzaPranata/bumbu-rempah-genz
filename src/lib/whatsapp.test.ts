@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { normalizeWhatsAppNumber } from "./site";
 import {
   buildOrderMessage,
+  createOrderCode,
   chatUrl,
   orderTotal,
   type OrderLine,
@@ -26,10 +27,11 @@ describe("buildOrderMessage", () => {
 
   it("menyusun pesan lengkap tanpa catatan", () => {
     expect(
-      buildOrderMessage({ storeName: "Toko Rempah", lines, customer }),
+      buildOrderMessage({ storeName: "Toko Rempah", orderCode: "261126-K7QA", lines, customer }),
     ).toBe(
       [
         "Halo Toko Rempah, saya mau pesan:",
+        "Kode pesanan: 261126-K7QA",
         "",
         "1. Kunyit Bubuk (250 g) x2 = Rp 52.000",
         "2. Cengkeh (50 g) x1 = Rp 20.000",
@@ -45,6 +47,7 @@ describe("buildOrderMessage", () => {
   it("menambah baris Catatan hanya bila diisi", () => {
     const withNotes = buildOrderMessage({
       storeName: "Toko Rempah",
+      orderCode: "261126-K7QA",
       lines,
       customer: { ...customer, notes: "Kirim sore" },
     });
@@ -52,6 +55,7 @@ describe("buildOrderMessage", () => {
 
     const emptyNotes = buildOrderMessage({
       storeName: "Toko Rempah",
+      orderCode: "261126-K7QA",
       lines,
       customer: { ...customer, notes: "" },
     });
@@ -89,4 +93,25 @@ describe("normalizeWhatsAppNumber", () => {
   it.todo(
     "62 diikuti 0 (mis. 6208123...) belum dinormalkan menjadi 628123...; tunggu keputusan pemilik",
   );
+});
+
+describe("createOrderCode", () => {
+  it("tanggal YYMMDD (waktu lokal) + 4 karakter dari bytes acak", () => {
+    const code = createOrderCode(
+      new Date(2026, 10, 26, 23, 59),
+      new Uint8Array([0, 9, 30, 31]),
+    );
+    expect(code).toBe("261126-AK9A");
+  });
+
+  it("tanpa karakter yang mirip (0, O, 1, I, L)", () => {
+    for (let i = 0; i < 200; i++) {
+      expect(createOrderCode()).toMatch(/^\d{6}-[A-HJKMNP-Z2-9]{4}$/);
+    }
+  });
+
+  it("dua kode berturut-turut hampir pasti berbeda", () => {
+    const codes = new Set(Array.from({ length: 50 }, () => createOrderCode()));
+    expect(codes.size).toBeGreaterThan(45);
+  });
 });

@@ -95,8 +95,16 @@ test("checkout: beranda, kategori, detail, keranjang, form, lalu tautan WhatsApp
   await expect(link).toBeVisible();
   await expectNoHorizontalOverflow(page);
 
+  const href = (await link.getAttribute("href")) ?? "";
+  expect(href.startsWith(`https://wa.me/${WA_NUMBER}?text=`)).toBe(true);
+  const text = new URL(href).searchParams.get("text") ?? "";
+  // Kode acak: format dicek, nilainya dipakai untuk pesan yang diharapkan.
+  const orderCode = text.match(/^Kode pesanan: (\d{6}-[A-Z2-9]{4})$/m)?.[1];
+  expect(orderCode, "kode pesanan di pesan").toBeTruthy();
+
   const expectedMessage = [
     "Halo Toko Rempah, saya mau pesan:",
+    `Kode pesanan: ${orderCode}`,
     "",
     `1. ${productName} (${variantLabel}) x3 = ${idr(total)}`,
     "",
@@ -106,12 +114,10 @@ test("checkout: beranda, kategori, detail, keranjang, form, lalu tautan WhatsApp
     `Alamat: ${customer.address}`,
     `Catatan: ${customer.notes}`,
   ].join("\n");
+  expect(text).toBe(expectedMessage);
 
-  const href = (await link.getAttribute("href")) ?? "";
-  expect(href.startsWith(`https://wa.me/${WA_NUMBER}?text=`)).toBe(true);
-  expect(new URL(href).searchParams.get("text")).toBe(expectedMessage);
-
-  // Klik betul-betul membuka tab baru ke URL itu
+  // Klik betul-betul membuka tab baru ke URL itu, lalu kode tampil di layar
   const [popup] = await Promise.all([context.waitForEvent("page"), link.click()]);
   expect(popup.url()).toBe(href);
+  await expect(page.getByRole("status").filter({ hasText: `Kode pesanan Anda ${orderCode}` })).toBeVisible();
 });

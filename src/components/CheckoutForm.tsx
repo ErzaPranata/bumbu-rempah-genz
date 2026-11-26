@@ -8,6 +8,7 @@ import { clearCustomer, loadCustomer, saveCustomer } from "@/lib/customer-storag
 import { site } from "@/lib/site";
 import {
   buildOrderMessage,
+  createOrderCode,
   chatUrl,
   SOFT_MESSAGE_LIMIT,
   type OrderLine,
@@ -40,6 +41,10 @@ export function CheckoutForm({ lines }: { lines: OrderLine[] }) {
   const [saved] = useState(() => loadCustomer());
   const [remember, setRemember] = useState(saved !== null);
   const [hasSaved, setHasSaved] = useState(saved !== null);
+  // shortcut: satu kode per kunjungan halaman keranjang; mengubah keranjang lalu kirim
+  // ulang tanpa memuat ulang memakai kode yang sama. Buat kode baru per kirim bila pemilik keberatan.
+  const [orderCode] = useState(() => createOrderCode());
+  const [sent, setSent] = useState(false);
 
   const {
     register,
@@ -66,6 +71,7 @@ export function CheckoutForm({ lines }: { lines: OrderLine[] }) {
     if (!isValid) return null;
     return buildOrderMessage({
       storeName: site.name,
+      orderCode,
       lines,
       customer: {
         name: name.trim(),
@@ -73,7 +79,7 @@ export function CheckoutForm({ lines }: { lines: OrderLine[] }) {
         notes: notes.trim(),
       },
     });
-  }, [isValid, lines, name, address, notes]);
+  }, [isValid, orderCode, lines, name, address, notes]);
 
   if (!site.whatsappNumber) {
     return (
@@ -86,7 +92,8 @@ export function CheckoutForm({ lines }: { lines: OrderLine[] }) {
   const tooLong = message !== null && message.length > SOFT_MESSAGE_LIMIT;
 
   /** Dipanggil saat pembeli menekan tombol kirim, salin, atau buka WhatsApp. */
-  function rememberIfChosen() {
+  function handleSend() {
+    setSent(true);
     if (!remember) return;
     saveCustomer({ name: name.trim(), address: address.trim() });
     setHasSaved(true);
@@ -101,7 +108,7 @@ export function CheckoutForm({ lines }: { lines: OrderLine[] }) {
   }
 
   async function copyMessage() {
-    rememberIfChosen();
+    handleSend();
     if (!message) return;
     try {
       await navigator.clipboard.writeText(message);
@@ -203,7 +210,7 @@ export function CheckoutForm({ lines }: { lines: OrderLine[] }) {
           target="_blank"
           rel="noopener noreferrer"
           className="btn btn-primary w-full"
-          onClick={rememberIfChosen}
+          onClick={handleSend}
         >
           Kirim pesanan lewat WhatsApp
         </a>
@@ -231,7 +238,7 @@ export function CheckoutForm({ lines }: { lines: OrderLine[] }) {
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary"
-              onClick={rememberIfChosen}
+              onClick={handleSend}
             >
               Buka WhatsApp
             </a>
@@ -242,6 +249,14 @@ export function CheckoutForm({ lines }: { lines: OrderLine[] }) {
               "Gagal menyalin. Pilih teks di kotak lalu salin manual."}
           </p>
         </div>
+      )}
+
+      {sent && message !== null && (
+        <p role="status" className="rounded-lg border border-pandan bg-pandan/10 p-4 text-sm">
+          Kode pesanan Anda <strong className="font-semibold">{orderCode}</strong>.
+          Pesanan baru sampai ke kami setelah Anda menekan kirim di WhatsApp.
+          Sebutkan kode ini bila menanyakan pesanan.
+        </p>
       )}
     </form>
   );
