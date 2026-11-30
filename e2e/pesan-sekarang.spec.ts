@@ -6,7 +6,7 @@ const digits = (text: string) => Number(text.replace(/\D/g, ""));
 test("Pesan sekarang: satu klik dari detail produk ke keranjang dengan pilihan yang sama", async ({
   page,
 }) => {
-  await page.goto("/produk/kunyit-bubuk");
+  await page.goto("/produk/cengkeh");
   const productName = (await page.getByRole("heading", { level: 1 }).innerText()).trim();
 
   // Ukuran terakhir yang tersedia, jumlah 3
@@ -35,5 +35,5 @@ test("Pesan sekarang: satu klik dari detail produk ke keranjang dengan pilihan y
   await page.goBack();
   await page.getByRole("button", { name: "Tambah ke keranjang" }).click();
   await expect(page.getByText("Ditambahkan ke keranjang.")).toBeVisible();
-  await expect(page).toHaveURL(/\/produk\/kunyit-bubuk$/);
+  await expect(page).toHaveURL(/\/produk\/cengkeh$/);
 });

@@ -1,20 +1,20 @@
 [
   {
-    "slug": "rempah-bubuk",
-    "name": "Rempah Bubuk",
-    "description": "Rempah yang sudah digiling halus, siap dicampur ke masakan.",
+    "slug": "rimpang-segar",
+    "name": "Rimpang Segar",
+    "description": "Jahe, kunyit, lengkuas, dan kencur segar untuk bumbu dan jamu.",
     "pigment": "#D99A00"
   },
   {
     "slug": "rempah-utuh",
     "name": "Rempah Utuh",
-    "description": "Rempah utuh yang bisa digiling atau dipakai langsung sebagai aroma.",
+    "description": "Rempah kering utuh yang bisa digiling atau dipakai langsung sebagai aroma.",
     "pigment": "#7A4A2B"
   },
   {
     "slug": "bumbu-masak",
     "name": "Bumbu Masak",
-    "description": "Rempah untuk bumbu dasar tumisan, gulai, dan sambal.",
+    "description": "Rempah untuk bumbu dasar tumisan, gulai, soto, dan semur.",
     "pigment": "#B93A24"
   },
   {

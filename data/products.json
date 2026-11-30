@@ -1,129 +1,197 @@
 [
   {
-    "slug": "kunyit-bubuk",
-    "name": "Kunyit Bubuk",
-    "description": "Kunyit bubuk berwarna kuning pekat dengan aroma hangat. Dipakai untuk bumbu kuning, kari, nasi kuning, dan seduhan hangat.",
-    "categories": ["rempah-bubuk", "wedang-dan-jamu"],
+    "slug": "jahe-gajah",
+    "name": "Jahe Gajah",
+    "description": "Jahe gajah segar dengan rimpang besar dan rasa pedas hangat yang lebih ringan dari jahe emprit. Untuk wedang, minuman jahe, dan bumbu tumisan.",
+    "categories": ["rimpang-segar", "bumbu-masak", "wedang-dan-jamu"],
+    "pigment": "#C9A063",
+    "images": [],
+    "featured": false,
+    "available": true,
+    "variants": [
+      { "id": "jahe-gajah-1kg", "label": "1 kg", "price": 40000, "grams": 1000 }
+    ]
+  },
+  {
+    "slug": "lengkuas",
+    "name": "Lengkuas",
+    "description": "Lengkuas segar untuk bumbu rendang, opor, gulai, dan tumisan. Geprek atau iris sebelum dimasak.",
+    "categories": ["rimpang-segar", "bumbu-masak"],
+    "pigment": "#D8B48C",
+    "images": [],
+    "featured": false,
+    "available": true,
+    "variants": [
+      { "id": "lengkuas-1kg", "label": "1 kg", "price": 20000, "grams": 1000 }
+    ]
+  },
+  {
+    "slug": "kunyit",
+    "name": "Kunyit",
+    "description": "Kunyit segar berwarna oranye cerah. Untuk bumbu kuning, nasi kuning, gulai, dan jamu kunyit asam.",
+    "categories": ["rimpang-segar", "bumbu-masak", "wedang-dan-jamu"],
     "pigment": "#E0A100",
-    "profile": { "hangat": 2, "harum": 2, "pahit": 2 },
-    "images": [],
-    "featured": true,
-    "available": true,
-    "variants": [
-      { "id": "kunyit-bubuk-100g", "label": "100 g", "price": 12000, "grams": 100 },
-      { "id": "kunyit-bubuk-250g", "label": "250 g", "price": 26000, "grams": 250 },
-      { "id": "kunyit-bubuk-500g", "label": "500 g", "price": 48000, "grams": 500 },
-      { "id": "kunyit-bubuk-1kg", "label": "1 kg", "price": 90000, "grams": 1000 }
-    ]
-  },
-  {
-    "slug": "jahe-bubuk",
-    "name": "Jahe Bubuk",
-    "description": "Jahe kering yang digiling halus, aromanya tajam dan hangat. Cocok untuk wedang, kue kering, dan bumbu marinasi.",
-    "categories": ["rempah-bubuk", "wedang-dan-jamu"],
-    "pigment": "#CFA062",
-    "profile": { "pedas": 2, "hangat": 4, "harum": 2 },
     "images": [],
     "featured": false,
     "available": true,
     "variants": [
-      { "id": "jahe-bubuk-100g", "label": "100 g", "price": 15000, "grams": 100 },
-      { "id": "jahe-bubuk-250g", "label": "250 g", "price": 34000, "grams": 250 },
-      { "id": "jahe-bubuk-500g", "label": "500 g", "price": 62000, "grams": 500 }
+      { "id": "kunyit-1kg", "label": "1 kg", "price": 20000, "grams": 1000 }
     ]
   },
   {
-    "slug": "ketumbar-bubuk",
-    "name": "Ketumbar Bubuk",
-    "description": "Ketumbar sangrai yang digiling halus. Dasar bumbu opor, soto, dan sate.",
-    "categories": ["rempah-bubuk", "bumbu-masak"],
-    "pigment": "#A9814A",
-    "profile": { "hangat": 1, "harum": 3, "manis": 1 },
+    "slug": "kencur",
+    "name": "Kencur",
+    "description": "Kencur segar dengan aroma khas yang kuat. Untuk bumbu pecel, urap, dan jamu beras kencur.",
+    "categories": ["rimpang-segar", "bumbu-masak", "wedang-dan-jamu"],
+    "pigment": "#B98A62",
     "images": [],
     "featured": false,
     "available": true,
     "variants": [
-      { "id": "ketumbar-bubuk-100g", "label": "100 g", "price": 10000, "grams": 100 },
-      { "id": "ketumbar-bubuk-250g", "label": "250 g", "price": 22000, "grams": 250 },
-      { "id": "ketumbar-bubuk-500g", "label": "500 g", "price": 40000, "grams": 500 }
+      { "id": "kencur-1kg", "label": "1 kg", "price": 80000, "grams": 1000 }
     ]
   },
   {
-    "slug": "cabai-bubuk",
-    "name": "Cabai Bubuk",
-    "description": "Cabai merah kering yang digiling, pedasnya bersih dan warnanya merah cerah. Untuk sambal kering, balado, dan taburan.",
-    "categories": ["rempah-bubuk", "bumbu-masak"],
-    "pigment": "#B93A24",
-    "profile": { "pedas": 5, "hangat": 3 },
-    "images": [],
+    "slug": "lada-putih",
+    "name": "Lada Putih",
+    "description": "Butir lada putih utuh dengan pedas yang tajam. Haluskan sendiri saat dipakai untuk sup, bakso, dan tumisan supaya aromanya lebih segar.",
+    "categories": ["rempah-utuh", "bumbu-masak"],
+    "pigment": "#CDBB94",
+    "images": ["/images/products/lada-putih/1.webp"],
     "featured": true,
     "available": true,
     "variants": [
-      { "id": "cabai-bubuk-100g", "label": "100 g", "price": 18000, "grams": 100 },
-      { "id": "cabai-bubuk-250g", "label": "250 g", "price": 42000, "grams": 250 },
-      { "id": "cabai-bubuk-500g", "label": "500 g", "price": 78000, "grams": 500 }
+      { "id": "lada-putih-1kg", "label": "1 kg", "price": 180000, "grams": 1000 }
     ]
   },
   {
-    "slug": "merica-hitam-utuh",
-    "name": "Merica Hitam Utuh",
-    "description": "Butir merica hitam utuh dengan aroma kuat. Bisa dihaluskan sendiri saat dipakai supaya aromanya lebih segar.",
+    "slug": "lada-hitam",
+    "name": "Lada Hitam",
+    "description": "Butir lada hitam utuh dengan aroma kuat. Untuk saus lada hitam, sup, dan bumbu daging.",
     "categories": ["rempah-utuh", "bumbu-masak"],
     "pigment": "#3A332E",
-    "profile": { "pedas": 4, "hangat": 3, "harum": 2 },
     "images": [],
     "featured": false,
     "available": true,
     "variants": [
-      { "id": "merica-hitam-utuh-50g", "label": "50 g", "price": 14000, "grams": 50 },
-      { "id": "merica-hitam-utuh-100g", "label": "100 g", "price": 26000, "grams": 100 },
-      { "id": "merica-hitam-utuh-250g", "label": "250 g", "price": 60000, "grams": 250 }
+      { "id": "lada-hitam-1kg", "label": "1 kg", "price": 140000, "grams": 1000 }
+    ]
+  },
+  {
+    "slug": "kemiri",
+    "name": "Kemiri",
+    "description": "Kemiri utuh untuk mengentalkan dan menggurihkan bumbu. Sangrai dulu sebelum dihaluskan.",
+    "categories": ["rempah-utuh", "bumbu-masak"],
+    "pigment": "#D9C49A",
+    "images": [],
+    "featured": false,
+    "available": true,
+    "variants": [
+      { "id": "kemiri-1kg", "label": "1 kg", "price": 60000, "grams": 1000 }
+    ]
+  },
+  {
+    "slug": "kayu-manis-potong",
+    "name": "Kayu Manis Potong",
+    "description": "Kayu manis dalam potongan pendek, praktis untuk seduhan, kolak, kari, dan semur.",
+    "categories": ["rempah-utuh", "bumbu-masak", "wedang-dan-jamu"],
+    "pigment": "#8A4B24",
+    "images": [],
+    "featured": false,
+    "available": true,
+    "variants": [
+      { "id": "kayu-manis-potong-1kg", "label": "1 kg", "price": 85000, "grams": 1000 }
+    ]
+  },
+  {
+    "slug": "kayu-manis-panjang",
+    "name": "Kayu Manis Panjang",
+    "description": "Kayu manis batang panjang dengan aroma manis dan hangat. Untuk wedang, kolak, kari, dan kue.",
+    "categories": ["rempah-utuh", "wedang-dan-jamu"],
+    "pigment": "#9A5A2E",
+    "images": [],
+    "featured": false,
+    "available": true,
+    "variants": [
+      { "id": "kayu-manis-panjang-1kg", "label": "1 kg", "price": 80000, "grams": 1000 }
+    ]
+  },
+  {
+    "slug": "ketumbar",
+    "name": "Ketumbar",
+    "description": "Biji ketumbar utuh. Sangrai lalu haluskan untuk bumbu opor, soto, sate, dan gulai.",
+    "categories": ["rempah-utuh", "bumbu-masak"],
+    "pigment": "#C4A46A",
+    "images": ["/images/products/ketumbar/1.webp"],
+    "featured": true,
+    "available": true,
+    "variants": [
+      { "id": "ketumbar-1kg", "label": "1 kg", "price": 40000, "grams": 1000 }
+    ]
+  },
+  {
+    "slug": "kapulaga-lokal",
+    "name": "Kapulaga Lokal",
+    "description": "Kapulaga Jawa berbentuk bulat dengan kulit putih. Untuk gulai, kari, soto, dan wedang.",
+    "categories": ["rempah-utuh", "bumbu-masak", "wedang-dan-jamu"],
+    "pigment": "#D8C7A6",
+    "images": ["/images/products/kapulaga-lokal/1.webp"],
+    "featured": true,
+    "available": true,
+    "variants": [
+      { "id": "kapulaga-lokal-1kg", "label": "1 kg", "price": 130000, "grams": 1000 }
+    ]
+  },
+  {
+    "slug": "kapulaga-india",
+    "name": "Kapulaga India",
+    "description": "Kapulaga hijau dengan aroma lebih kuat dan segar dari kapulaga lokal. Untuk nasi kebuli, kari, teh, dan kopi rempah.",
+    "categories": ["rempah-utuh", "bumbu-masak", "wedang-dan-jamu"],
+    "pigment": "#8E8F4A",
+    "images": ["/images/products/kapulaga-india/1.webp"],
+    "featured": true,
+    "available": true,
+    "variants": [
+      { "id": "kapulaga-india-1kg", "label": "1 kg", "price": 700000, "grams": 1000 }
+    ]
+  },
+  {
+    "slug": "bunga-lawang",
+    "name": "Bunga Lawang",
+    "description": "Bunga lawang (pekak) utuh berbentuk bintang dengan aroma manis seperti adas. Untuk semur, kari, kaldu, dan wedang.",
+    "categories": ["rempah-utuh", "bumbu-masak", "wedang-dan-jamu"],
+    "pigment": "#5A3326",
+    "images": ["/images/products/bunga-lawang/1.webp"],
+    "featured": true,
+    "available": true,
+    "variants": [
+      { "id": "bunga-lawang-1kg", "label": "1 kg", "price": 85000, "grams": 1000 }
     ]
   },
   {
     "slug": "cengkeh",
     "name": "Cengkeh",
-    "description": "Cengkeh kering utuh dengan aroma pekat. Dipakai untuk kaldu, bumbu kari, dan seduhan rempah.",
-    "categories": ["rempah-utuh", "wedang-dan-jamu"],
+    "description": "Cengkeh kering utuh dengan aroma pekat. Untuk kaldu, semur, bumbu kari, dan seduhan rempah.",
+    "categories": ["rempah-utuh", "bumbu-masak", "wedang-dan-jamu"],
     "pigment": "#5B2E1F",
-    "profile": { "pedas": 2, "hangat": 4, "harum": 5, "pahit": 1 },
-    "images": [],
+    "images": ["/images/products/cengkeh/1.webp"],
     "featured": true,
     "available": true,
     "variants": [
-      { "id": "cengkeh-50g", "label": "50 g", "price": 20000, "grams": 50 },
-      { "id": "cengkeh-100g", "label": "100 g", "price": 38000, "grams": 100 },
-      { "id": "cengkeh-250g", "label": "250 g", "price": 90000, "grams": 250 }
+      { "id": "cengkeh-1kg", "label": "1 kg", "price": 150000, "grams": 1000 }
     ]
   },
   {
-    "slug": "kayu-manis-batang",
-    "name": "Kayu Manis Batang",
-    "description": "Kayu manis batang dengan aroma manis dan hangat. Cocok untuk wedang, kolak, kari, dan kue.",
-    "categories": ["rempah-utuh", "wedang-dan-jamu"],
-    "pigment": "#8A4B24",
-    "profile": { "hangat": 3, "harum": 4, "manis": 3 },
-    "images": [],
+    "slug": "bunga-pala",
+    "name": "Bunga Pala",
+    "description": "Bunga pala (fuli), selaput merah pembungkus biji pala, dengan aroma lebih lembut dari bijinya. Untuk sup, semur, soto, dan kue.",
+    "categories": ["rempah-utuh", "bumbu-masak", "wedang-dan-jamu"],
+    "pigment": "#9E2B2B",
+    "images": ["/images/products/bunga-pala/1.webp"],
     "featured": true,
     "available": true,
     "variants": [
-      { "id": "kayu-manis-batang-100g", "label": "100 g", "price": 22000, "grams": 100 },
-      { "id": "kayu-manis-batang-250g", "label": "250 g", "price": 50000, "grams": 250 }
-    ]
-  },
-  {
-    "slug": "pala-utuh",
-    "name": "Pala Utuh",
-    "description": "Biji pala utuh yang bisa diparut saat dipakai. Untuk sup, bumbu daging, dan adonan kue.",
-    "categories": ["rempah-utuh", "bumbu-masak"],
-    "pigment": "#7B5B3A",
-    "profile": { "hangat": 3, "harum": 4, "manis": 1, "pahit": 1 },
-    "images": [],
-    "featured": false,
-    "available": true,
-    "variants": [
-      { "id": "pala-utuh-50g", "label": "50 g", "price": 25000, "grams": 50 },
-      { "id": "pala-utuh-100g", "label": "100 g", "price": 48000, "grams": 100, "available": false }
+      { "id": "bunga-pala-1kg", "label": "1 kg", "price": 350000, "grams": 1000 }
     ]
   }
 ]

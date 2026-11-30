@@ -6,7 +6,7 @@ const sari = { name: "Sari Wulandari", address: "Jl. Melati No. 5, Bandung 40111
 const stored = (page: Page) => page.evaluate((k) => localStorage.getItem(k), KEY);
 
 async function openCartWithItem(page: Page) {
-  await page.goto("/produk/kunyit-bubuk");
+  await page.goto("/produk/cengkeh");
   await page.getByRole("link", { name: "Pesan sekarang" }).click();
   await expect(page).toHaveURL(/\/keranjang$/);
 }
