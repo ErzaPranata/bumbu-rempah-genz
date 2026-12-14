@@ -11,11 +11,13 @@ type Props = {
   preload?: boolean;
   /** Stok habis: visual diredupkan dan diberi tanda "Habis". Teks "Stok habis" tetap harus ada di dekatnya. */
   soldOut?: boolean;
+  /** Rasio ubin. Bawaan persegi. */
+  aspect?: string;
 };
 
 /**
- * Foto produk, selalu persegi (di-crop) dengan tinggi yang sudah dipesan lewat
- * aspect-square, jadi tidak ada layout shift saat foto dimuat. Jika belum ada
+ * Foto produk, bawaannya persegi (di-crop) dengan tinggi yang sudah dipesan lewat
+ * `aspect`, jadi tidak ada layout shift saat foto dimuat. Jika belum ada
  * foto, tampil gundukan pigmen sebagai pengganti.
  */
 export function ProductVisual({
@@ -25,11 +27,12 @@ export function ProductVisual({
   sizes,
   preload,
   soldOut,
+  aspect = "aspect-square",
 }: Props) {
   const dim = soldOut ? "opacity-50 saturate-50" : "";
   return (
     <div
-      className="pigment-tile relative aspect-square w-full overflow-hidden rounded-lg"
+      className={`pigment-tile relative w-full overflow-hidden rounded-lg ${aspect}`}
       style={{ "--p": pigment } as CSSProperties}
     >
       {image ? (
@@ -43,7 +46,7 @@ export function ProductVisual({
         />
       ) : (
         <div className={`absolute inset-0 grid place-items-center ${dim}`}>
-          <PigmentDisc color={pigment} className="w-3/5" />
+          <PigmentDisc color={pigment} className="h-3/5" />
         </div>
       )}
       {soldOut && (

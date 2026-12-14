@@ -28,8 +28,11 @@
 
 @layer base {
   html {
-    background-color: var(--color-kapas);
+    /* Garis rempah tipis di seluruh latar; kontras teks di atasnya tetap AA. */
+    background: var(--color-kapas) url("/images/ornamen-rempah.svg") center top / 22rem;
     color: var(--color-ink);
+    /* Header menempel di atas: jangan sampai menutupi elemen yang difokus atau dituju. */
+    scroll-padding-top: 5rem;
   }
 
   body {
@@ -50,6 +53,19 @@
 }
 
 @layer components {
+  /* Panel isi: menutup ornamen latar supaya form dan daftar tetap tenang dibaca. */
+  .panel {
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-garis);
+    background-color: var(--color-kertas);
+    padding: 1.25rem;
+  }
+
+  /* Di atas bidang pandan, outline fokus pandan tidak terlihat. */
+  .bg-pandan :focus-visible {
+    outline-color: #fff;
+  }
+
   .wrap {
     margin-inline: auto;
     width: 100%;

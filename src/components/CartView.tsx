@@ -10,6 +10,7 @@ import { type CartItem, useCartStore } from "@/store/cart";
 import { CheckoutForm } from "./CheckoutForm";
 import { ProductVisual } from "./ProductVisual";
 import { QtyStepper } from "./QtyStepper";
+import { SpiceArt } from "./SpiceArt";
 
 type Props = {
   /** Peta variantId -> info varian, dibuat di server dari katalog terbaru. */
@@ -71,7 +72,8 @@ export function CartView({ variantIndex }: Props) {
 
   if (items.length === 0) {
     return (
-      <div className="rounded-lg border border-garis bg-kertas p-6">
+      <div className="panel">
+        <SpiceArt scene="baris" className="mb-4 w-full max-w-xs" />
         <p className="font-semibold">Keranjang masih kosong.</p>
         <p className="mt-1 text-ink-soft">
           Pilih rempah dari katalog, lalu tambahkan ke sini.
@@ -84,17 +86,17 @@ export function CartView({ variantIndex }: Props) {
   }
 
   return (
-    <div className="grid gap-10 md:grid-cols-[1fr_22rem]">
-      <section aria-labelledby="judul-item">
+    <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_22rem]">
+      <section aria-labelledby="judul-item" className="min-w-0">
         <h2 id="judul-item" className="sr-only">
           Isi keranjang
         </h2>
 
         {orderable.length > 0 && (
-          <ul className="divide-y divide-garis border-y border-garis">
+          <ul className="panel divide-y divide-garis py-0!">
             {orderable.map(({ item, ref }) => (
-              <li key={item.variantId} className="flex gap-4 py-4">
-                <div className="w-20 shrink-0">
+              <li key={item.variantId} className="flex gap-3 py-4 sm:gap-4">
+                <div className="w-16 shrink-0 sm:w-20">
                   <ProductVisual
                     name={ref.productName}
                     image={ref.image}
@@ -102,43 +104,46 @@ export function CartView({ variantIndex }: Props) {
                     sizes="80px"
                   />
                 </div>
-                <div className="min-w-0 flex-1">
-                  <Link
-                    href={`/produk/${ref.productSlug}`}
-                    className="-my-3 block py-3 font-display text-lg font-semibold leading-tight hover:text-pandan"
-                  >
-                    {ref.productName}
-                  </Link>
-                  <p className="text-sm text-ink-soft">
-                    {ref.variantLabel}, {rupiah(ref.price)}
-                  </p>
-                  <div className="mt-2 flex flex-wrap items-center gap-3">
-                    <QtyStepper
-                      label={`Jumlah ${ref.productName} ${ref.variantLabel}`}
-                      value={item.qty}
-                      max={MAX_QTY}
-                      onChange={(n) => setQty(item.variantId, n)}
-                    />
-                    <button
-                      type="button"
-                      className="tap text-sm underline hover:text-cabai"
-                      aria-label={`Hapus ${ref.productName} ${ref.variantLabel}`}
-                      onClick={() => remove(item.variantId)}
+                {/* Di HP subtotal turun ke bawah tombol, supaya harga satuan dan "Hapus" tidak patah baris. */}
+                <div className="min-w-0 flex-1 sm:flex sm:justify-between sm:gap-4">
+                  <div className="min-w-0">
+                    <Link
+                      href={`/produk/${ref.productSlug}`}
+                      className="-my-3 block py-3 font-display text-lg font-semibold leading-tight hover:text-pandan"
                     >
-                      Hapus
-                    </button>
+                      {ref.productName}
+                    </Link>
+                    <p className="text-sm text-ink-soft">
+                      {ref.variantLabel}, {rupiah(ref.price)}
+                    </p>
+                    <div className="mt-2 flex flex-wrap items-center gap-3">
+                      <QtyStepper
+                        label={`Jumlah ${ref.productName} ${ref.variantLabel}`}
+                        value={item.qty}
+                        max={MAX_QTY}
+                        onChange={(n) => setQty(item.variantId, n)}
+                      />
+                      <button
+                        type="button"
+                        className="tap text-sm underline hover:text-cabai"
+                        aria-label={`Hapus ${ref.productName} ${ref.variantLabel}`}
+                        onClick={() => remove(item.variantId)}
+                      >
+                        Hapus
+                      </button>
+                    </div>
                   </div>
+                  <p className="mt-2 font-semibold tabular-nums sm:mt-0">
+                    {rupiah(ref.price * item.qty)}
+                  </p>
                 </div>
-                <p className="font-semibold tabular-nums">
-                  {rupiah(ref.price * item.qty)}
-                </p>
               </li>
             ))}
           </ul>
         )}
 
         {stale.length > 0 && (
-          <div className="mt-6 rounded-lg border border-cabai p-4">
+          <div className="mt-6 rounded-lg border border-cabai bg-kertas p-4">
             <p className="font-semibold text-cabai">
               {stale.length} item tidak bisa dipesan lagi
             </p>
@@ -172,16 +177,29 @@ export function CartView({ variantIndex }: Props) {
           </div>
         )}
 
-        <button
-          type="button"
-          className="tap mt-4 -ml-2 px-2 text-sm underline hover:text-cabai"
-          onClick={clear}
-        >
-          Kosongkan keranjang
-        </button>
+        <div className="mt-2 flex flex-wrap justify-between gap-x-4">
+          <Link
+            href="/produk"
+            className="tap -ml-2 px-2 text-sm font-medium underline hover:text-pandan"
+          >
+            Tambah rempah lain
+          </Link>
+          <button
+            type="button"
+            className="tap -mr-2 px-2 text-sm underline hover:text-cabai"
+            onClick={() => {
+              if (window.confirm("Hapus semua isi keranjang?")) clear();
+            }}
+          >
+            Kosongkan keranjang
+          </button>
+        </div>
       </section>
 
-      <section aria-labelledby="judul-pesan" className="md:sticky md:top-6 md:self-start">
+      <section
+        aria-labelledby="judul-pesan"
+        className="panel min-w-0 md:self-start"
+      >
         <h2 id="judul-pesan" className="section-title">
           Kirim pesanan
         </h2>

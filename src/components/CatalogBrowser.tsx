@@ -73,12 +73,12 @@ export function CatalogView({
         <div
           role="group"
           aria-label="Filter kategori"
-          className="flex flex-wrap gap-2"
+          className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1.5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0"
         >
           <button
             type="button"
             aria-pressed={category === null}
-            className="chip"
+            className="chip shrink-0 px-3 sm:px-4"
             onClick={() => onCategoryChange(null)}
           >
             Semua
@@ -88,7 +88,7 @@ export function CatalogView({
               key={c.slug}
               type="button"
               aria-pressed={category === c.slug}
-              className="chip"
+              className="chip shrink-0 px-3 sm:px-4"
               onClick={() => onCategoryChange(c.slug)}
             >
               {c.name}
@@ -108,7 +108,7 @@ export function CatalogView({
             <ProductGrid products={filtered} />
           </>
         ) : (
-          <div className="rounded-lg border border-garis bg-kertas p-6">
+          <div className="panel">
             <p className="font-semibold">Tidak ada produk yang cocok.</p>
             <p className="mt-1 text-ink-soft">
               Ubah kata kunci atau pilih kategori lain.

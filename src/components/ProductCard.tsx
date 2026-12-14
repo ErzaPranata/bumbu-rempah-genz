@@ -7,6 +7,7 @@ import { ProductVisual } from "./ProductVisual";
 export function ProductCard({ product }: { product: CatalogProduct }) {
   const price = startingPrice(product);
   const soldOut = price === null;
+  const single = product.variants.length === 1;
 
   return (
     <Link href={`/produk/${product.slug}`} className="group block">
@@ -21,21 +22,27 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
         {product.name}
       </h3>
       <p className={soldOut ? "font-medium text-cabai" : "text-ink-soft"}>
-        {soldOut ? "Stok habis" : `Mulai ${rupiah(price)}`}
+        {soldOut
+          ? "Stok habis"
+          : single
+            ? `${rupiah(price)} / ${product.variants[0].label}`
+            : `Mulai ${rupiah(price)}`}
       </p>
-      <ul className="mt-2 flex flex-wrap gap-1.5">
-        {product.variants.map((v) => (
-          <li
-            key={v.id}
-            className={`rounded-full border border-garis-kuat px-2 py-0.5 text-xs ${
-              v.available ? "" : "text-ink-soft line-through"
-            }`}
-          >
-            {v.label}
-            {!v.available && <span className="sr-only"> (habis)</span>}
-          </li>
-        ))}
-      </ul>
+      {!single && (
+        <ul className="mt-2 flex flex-wrap gap-1.5">
+          {product.variants.map((v) => (
+            <li
+              key={v.id}
+              className={`rounded-full border border-garis-kuat px-2 py-0.5 text-xs ${
+                v.available ? "" : "text-ink-soft line-through"
+              }`}
+            >
+              {v.label}
+              {!v.available && <span className="sr-only"> (habis)</span>}
+            </li>
+          ))}
+        </ul>
+      )}
     </Link>
   );
 }

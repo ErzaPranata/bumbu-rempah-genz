@@ -8,7 +8,7 @@ export function normalizeWhatsAppNumber(input: string): string {
 // Setiap NEXT_PUBLIC_* harus ditulis utuh seperti di bawah supaya Next.js
 // bisa menanamnya saat build. Jangan diganti dengan akses dinamis.
 export const site = {
-  name: process.env.NEXT_PUBLIC_STORE_NAME ?? "Toko Rempah",
+  name: process.env.NEXT_PUBLIC_STORE_NAME ?? "Bumbu Rempah GenZ",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(
     /\/$/,
     "",
@@ -29,7 +29,7 @@ if (typeof window === "undefined" && process.env.NODE_ENV === "production") {
     missing.push("NEXT_PUBLIC_WHATSAPP_NUMBER (contoh: 6281234567890)");
   }
   if (!process.env.NEXT_PUBLIC_STORE_NAME) {
-    missing.push("NEXT_PUBLIC_STORE_NAME (contoh: Toko Rempah)");
+    missing.push("NEXT_PUBLIC_STORE_NAME (contoh: Bumbu Rempah GenZ)");
   }
   if (!process.env.NEXT_PUBLIC_SITE_URL) {
     missing.push("NEXT_PUBLIC_SITE_URL (contoh: https://tokorempah.vercel.app)");

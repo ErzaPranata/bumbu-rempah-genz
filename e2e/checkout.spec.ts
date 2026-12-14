@@ -103,7 +103,7 @@ test("checkout: beranda, kategori, detail, keranjang, form, lalu tautan WhatsApp
   expect(orderCode, "kode pesanan di pesan").toBeTruthy();
 
   const expectedMessage = [
-    "Halo Toko Rempah, saya mau pesan:",
+    "Halo Bumbu Rempah GenZ, saya mau pesan:",
     `Kode pesanan: ${orderCode}`,
     "",
     `1. ${productName} (${variantLabel}) x3 = ${idr(total)}`,

@@ -3,8 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/AddToCart";
 import { FlavorProfile } from "@/components/FlavorProfile";
+import { ProductGrid } from "@/components/ProductGrid";
 import { ProductVisual } from "@/components/ProductVisual";
-import { catalog, categoriesOf, getProduct } from "@/lib/catalog";
+import { catalog, categoriesOf, getProduct, productsInCategory } from "@/lib/catalog";
 import { availableVariants, isOrderable, priceRange } from "@/lib/product-utils";
 import { DEFAULT_OG_IMAGE, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -42,6 +43,9 @@ export default async function ProductPage({ params }: Props) {
 
   const categories = categoriesOf(product);
   const range = priceRange(product);
+  const related = productsInCategory(categories[0].slug)
+    .filter((p) => p.slug !== product.slug && isOrderable(p))
+    .slice(0, 4);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -97,6 +101,7 @@ export default async function ProductPage({ params }: Props) {
             pigment={product.pigment}
             sizes="(min-width: 48rem) 30rem, 100vw"
             preload
+            aspect="aspect-[4/3] md:aspect-square"
             soldOut={!isOrderable(product)}
           />
           {product.images.length > 1 && (
@@ -117,17 +122,8 @@ export default async function ProductPage({ params }: Props) {
 
         <div>
           <h1 className="page-title">{product.name}</h1>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {categories.map((c) => (
-              <li key={c.slug}>
-                <Link href={`/kategori/${c.slug}`} className="chip">
-                  {c.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 max-w-prose text-lg">{product.description}</p>
-          <div className="mt-8">
+          <p className="mt-3 max-w-prose text-lg">{product.description}</p>
+          <div className="mt-6">
             <AddToCart
               productName={product.name}
               variants={product.variants}
@@ -138,8 +134,26 @@ export default async function ProductPage({ params }: Props) {
           <div className="mt-4 border-t border-garis pt-6 empty:hidden">
             <FlavorProfile profile={product.profile} pigment={product.pigment} />
           </div>
+          <ul aria-label="Kategori produk ini" className="mt-4 flex flex-wrap gap-2">
+            {categories.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/kategori/${c.slug}`} className="chip">
+                  {c.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
+
+      {related.length > 0 && (
+        <section className="mt-16">
+          <h2 className="section-title">Lainnya di {categories[0].name}</h2>
+          <div className="mt-6">
+            <ProductGrid products={related} />
+          </div>
+        </section>
+      )}
     </div>
   );
 }

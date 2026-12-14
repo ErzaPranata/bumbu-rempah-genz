@@ -14,7 +14,7 @@ describe("pageMetadata", () => {
       type: "website",
       locale: "id_ID",
       url: "/produk",
-      title: "Semua produk | Toko Rempah",
+      title: "Semua produk | Bumbu Rempah GenZ",
       description: "Daftar rempah.",
       images: [DEFAULT_OG_IMAGE],
     });
@@ -24,7 +24,7 @@ describe("pageMetadata", () => {
   it("tanpa title (beranda): judul bawaan layout dipakai, og:title = nama toko", () => {
     const m = pageMetadata({ description: "x", path: "/" });
     expect(m).not.toHaveProperty("title");
-    expect(m.openGraph).toMatchObject({ title: "Toko Rempah" });
+    expect(m.openGraph).toMatchObject({ title: "Bumbu Rempah GenZ" });
   });
 
   it("tanpa path (layout): tidak mengisi canonical dan og:url", () => {

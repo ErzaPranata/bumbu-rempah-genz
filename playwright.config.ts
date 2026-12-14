@@ -20,7 +20,7 @@ export default defineConfig({
     reuseExistingServer: false,
     env: {
       NEXT_PUBLIC_WHATSAPP_NUMBER: "6281234567890",
-      NEXT_PUBLIC_STORE_NAME: "Toko Rempah",
+      NEXT_PUBLIC_STORE_NAME: "Bumbu Rempah GenZ",
       NEXT_PUBLIC_SITE_URL: BASE_URL,
     },
   },

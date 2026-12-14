@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { PigmentDisc } from "@/components/PigmentDisc";
 import { ProductGrid } from "@/components/ProductGrid";
-import { catalog, featuredProducts } from "@/lib/catalog";
+import { SpiceArt } from "@/components/SpiceArt";
+import { catalog, featuredProducts, productsInCategory } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -30,29 +31,44 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="wrap pb-12 pt-10 sm:pt-16">
-        <h1 className="max-w-2xl font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-          Rempah dapur, dipesan lewat WhatsApp
-        </h1>
-        <p className="mt-5 max-w-prose text-lg text-ink-soft">
-          Pilih ukuran kemasan, isi keranjang, lalu kirim pesanan ke kami. Tanpa
-          daftar akun.
-        </p>
+      <section className="wrap pb-12 pt-8 sm:pt-12">
+        <div className="grid items-center gap-x-10 gap-y-6 md:grid-cols-[1.1fr_1fr]">
+          <div>
+            <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+              Rempah dapur, dipesan lewat WhatsApp
+            </h1>
+            <p className="mt-5 max-w-prose text-lg text-ink-soft">
+              Pilih ukuran kemasan, isi keranjang, lalu kirim pesanan ke kami.
+              Tanpa daftar akun.
+            </p>
+            <Link href="/produk" className="btn btn-primary mt-6">
+              Lihat semua produk
+            </Link>
+          </div>
+          <SpiceArt scene="baris" className="w-full md:hidden" />
+          <SpiceArt scene="hero" className="hidden w-full md:block" />
+        </div>
 
-        <ul className="mt-12 grid grid-cols-[repeat(auto-fit,minmax(6.5rem,1fr))] gap-x-4 gap-y-8">
+        <h2 className="sr-only">Kategori</h2>
+        <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-4 sm:mt-12 sm:grid-cols-4">
           {catalog.categories.map((category, index) => (
             <li key={category.slug}>
               <Link
                 href={`/kategori/${category.slug}`}
-                className="group flex flex-col items-center text-center"
+                className="group flex min-h-16 items-center gap-3 sm:flex-col sm:gap-4 sm:text-center"
               >
                 <PigmentDisc
                   color={category.pigment}
                   index={index}
-                  className="tabur w-full max-w-32"
+                  className="tabur w-14 shrink-0 sm:w-32"
                 />
-                <span className="mt-4 font-display text-lg font-semibold leading-tight group-hover:underline">
-                  {category.name}
+                <span>
+                  <span className="block font-display text-lg font-semibold leading-tight group-hover:underline">
+                    {category.name}
+                  </span>
+                  <span className="block text-sm text-ink-soft">
+                    {productsInCategory(category.slug).length} produk
+                  </span>
                 </span>
               </Link>
             </li>
@@ -67,11 +83,38 @@ export default function HomePage() {
             href="/produk"
             className="tap -mr-2 px-2 font-medium underline hover:text-pandan"
           >
-            Lihat semua produk
+            Lihat semua
           </Link>
         </div>
         <div className="mt-6">
           <ProductGrid products={featured} />
+        </div>
+      </section>
+
+      <section className="my-12 bg-pandan text-white">
+        <div className="wrap grid items-center gap-8 py-12 md:grid-cols-[1.4fr_1fr] md:py-16">
+          <div>
+            <h2 className="section-title">Profil usaha</h2>
+            <h3 className="mt-6 font-display text-xl font-semibold">
+              Katalog resmi Bumbu Rempah GenZ
+            </h3>
+            <p className="mt-1 max-w-prose font-medium">
+              <span lang="en">Freshly Ground, Naturally Bold</span> — Rempah
+              Pilihan untuk Kebutuhan Dapur Anda
+            </p>
+            <p className="mt-3 max-w-prose text-white/85">
+              Usaha keluarga sejak 1989, berawal dari lapak emperan sederhana di
+              Pasar Kebayoran Lama, Jakarta Selatan. Kini dikelola generasi
+              ketiga.
+            </p>
+            <Link href="/tentang-kami" className="btn btn-quiet mt-5 text-ink">
+              Baca tentang kami
+            </Link>
+          </div>
+          {/* Piring terang: rempah berwarna gelap tidak terbaca langsung di atas pandan. */}
+          <div className="mx-auto grid aspect-square w-full max-w-64 place-items-center rounded-full bg-kapas md:max-w-72">
+            <SpiceArt scene="piring" className="w-4/5" />
+          </div>
         </div>
       </section>
 

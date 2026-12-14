@@ -53,7 +53,7 @@ export function CheckoutForm({ lines }: { lines: OrderLine[] }) {
     formState: { errors, isValid },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    mode: "onChange",
+    mode: "onTouched",
     defaultValues: {
       name: saved?.name ?? "",
       address: saved?.address ?? "",

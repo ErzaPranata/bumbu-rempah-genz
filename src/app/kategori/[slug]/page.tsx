@@ -36,7 +36,13 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <div className="wrap py-8 sm:py-12">
-      <div className="flex items-center gap-4">
+      <Link
+        href="/produk"
+        className="tap -ml-2 px-2 text-sm underline hover:text-pandan"
+      >
+        Semua produk
+      </Link>
+      <div className="mt-2 flex items-center gap-4">
         <PigmentDisc color={category.pigment} className="w-14 shrink-0" />
         <h1 className="page-title">{category.name}</h1>
       </div>
@@ -51,7 +57,7 @@ export default async function CategoryPage({ params }: Props) {
             <ProductGrid products={products} />
           </>
         ) : (
-          <div className="rounded-lg border border-garis bg-kertas p-6">
+          <div className="panel">
             <p className="font-semibold">Belum ada produk di kategori ini.</p>
             <Link href="/produk" className="btn btn-primary mt-4">
               Lihat semua produk
